@@ -28,7 +28,7 @@ export class AuthController {
         res.cookie('auth_token', access_token, {
             httpOnly: true,
             secure: isProduction,         // Üretimde sadece HTTPS
-            sameSite: isProduction ? 'strict' : 'lax',
+            sameSite: isProduction ? 'none' : 'lax', // Cross-origin istekler için none olmak zorunda (Vercel)
             maxAge: 24 * 60 * 60 * 1000, // 1 gün
             path: '/',
         });

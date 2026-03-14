@@ -21,7 +21,6 @@ export default function AdminLogin() {
             const res = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                // credentials: 'include' — HttpOnly cookie'nin tarayıcıya set edilmesi için gerekli
                 credentials: 'include',
                 body: JSON.stringify({ username, password }),
             });
