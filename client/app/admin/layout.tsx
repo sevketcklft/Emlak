@@ -13,21 +13,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const pathname = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const isLoginPage = pathname === '/admin/login';
 
-    // Login sayfasıysa menüsüz düz sayfa göster
-    if (pathname === '/admin/login') {
-        return <>{children}</>;
-    }
-
-    // Client-side auth kontrolü (middleware yerine)
+    // Client-side auth kontrolü (hook'lar her zaman aynı sırada çağrılmalı)
     useEffect(() => {
+        if (isLoginPage) return;
         const token = localStorage.getItem('auth_token');
         if (!token) {
             router.push('/admin/login');
         } else {
             setIsAuthenticated(true);
         }
-    }, [router]);
+    }, [router, isLoginPage]);
+
+    // Login sayfasıysa menüsüz düz sayfa göster
+    if (isLoginPage) {
+        return <>{children}</>;
+    }
 
     if (!isAuthenticated) {
         return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>Yükleniyor...</div>;
