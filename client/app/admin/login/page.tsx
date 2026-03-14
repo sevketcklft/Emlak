@@ -26,6 +26,10 @@ export default function AdminLogin() {
             });
 
             if (res.ok) {
+                const data = await res.json();
+                if (data.token) {
+                    localStorage.setItem('auth_token', data.token);
+                }
                 router.push('/admin/dashboard');
                 router.refresh();
             } else {

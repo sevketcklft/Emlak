@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
+import { authFetch } from '@/lib/authFetch';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
@@ -8,9 +9,7 @@ export default function AdminDashboard() {
     const [stats, setStats] = useState<any>(null);
 
     useEffect(() => {
-        fetch(`${API_URL}/admin/stats`, {
-            credentials: 'include', // HttpOnly cookie otomatik gönderilir
-        })
+        authFetch(`${API_URL}/admin/stats`)
             .then(res => res.json())
             .then(data => setStats(data))
             .catch(console.error);

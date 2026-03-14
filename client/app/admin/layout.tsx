@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { authFetch } from '@/lib/authFetch';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
@@ -70,7 +71,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <div style={{ padding: '20px', borderTop: '1px solid #2a314d' }}>
                     <button
                         onClick={async () => {
-                            await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+                            await authFetch(`${API_URL}/auth/logout`, { method: 'POST' });
+                            localStorage.removeItem('auth_token');
                             router.push('/admin/login');
                         }}
                         style={{ width: '100%', padding: '10px', backgroundColor: '#e53e3e', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}

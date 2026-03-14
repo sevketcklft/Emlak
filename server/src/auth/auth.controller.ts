@@ -33,7 +33,7 @@ export class AuthController {
             path: '/',
         });
 
-        return { success: true, message: 'Giriş başarılı' };
+        return { success: true, message: 'Giriş başarılı', token: access_token };
     }
 
     @Post('logout')

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
+import { authFetch } from '@/lib/authFetch';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
@@ -84,9 +85,8 @@ export default function CreateListing() {
                     const formData = new FormData();
                     formData.append('file', photo.value);
 
-                    const uploadRes = await fetch(`${API_URL}/upload/image`, {
+                    const uploadRes = await authFetch(`${API_URL}/upload/image`, {
                         method: 'POST',
-                        credentials: 'include',
                         body: formData
                     });
 
@@ -129,12 +129,11 @@ export default function CreateListing() {
                 details: finalDetails
             };
 
-            const res = await fetch(`${API_URL}/listings`, {
+            const res = await authFetch(`${API_URL}/listings`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                credentials: 'include',
                 body: JSON.stringify(listingData)
             });
 

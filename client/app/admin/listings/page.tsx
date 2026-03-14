@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2, Plus, Star } from 'lucide-react';
+import { authFetch } from '@/lib/authFetch';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
@@ -34,9 +35,8 @@ export default function AdminListings() {
 
         setDeletingId(id);
         try {
-            const res = await fetch(`${API_URL}/listings/${id}`, {
+            const res = await authFetch(`${API_URL}/listings/${id}`, {
                 method: 'DELETE',
-                credentials: 'include'
             });
             if (res.ok) fetchListings();
             else alert('Silme işlemi başarısız');
@@ -49,12 +49,10 @@ export default function AdminListings() {
     };
 
     const toggleDeal = async (id: number, currentStatus: boolean) => {
-        const token = localStorage.getItem('admin_token');
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/${id}`, {
+            const res = await authFetch(`${API_URL}/listings/${id}`, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ isDeal: !currentStatus })
