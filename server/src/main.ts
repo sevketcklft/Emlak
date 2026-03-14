@@ -19,12 +19,24 @@ async function bootstrap() {
     prefix: '/uploads/',
   });
 
-  // CORS — sadece tanımlı frontend adresine izin ver
+  // CORS — frontend adreslerinden gelen isteklere izin ver
   const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+  const allowedOrigins = frontendUrl.split(',').map(u => u.trim());
+
   app.enableCors({
-    origin: frontendUrl,
+    origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+      // Sunucu-sunucu (server-to-server) isteklerinde origin olmaz
+      if (!origin) return callback(null, true);
+      // Tanımlı origin listesinde mi?
+      if (allowedOrigins.some(allowed => origin === allowed)) return callback(null, true);
+      // Vercel preview deployment'ları otomatik kabul et
+      if (origin.endsWith('.vercel.app')) return callback(null, true);
+      // Localhost geliştirme
+      if (origin.startsWith('http://localhost')) return callback(null, true);
+      callback(new Error('CORS policy: Origin not allowed'));
+    },
     methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
-    credentials: true, // HttpOnly cookie için gerekli
+    credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
 
