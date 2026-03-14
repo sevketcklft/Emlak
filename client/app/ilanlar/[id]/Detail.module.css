@@ -1,0 +1,383 @@
+.pageWrapper {
+    padding: 40px 20px 80px;
+    background-color: var(--bg-white);
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.title {
+    font-size: 1.8rem;
+    color: var(--text-main);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.headerActions {
+    display: flex;
+    gap: 15px;
+}
+
+.actionBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.actionBtn:hover {
+    color: var(--primary-color);
+}
+
+.contentLayout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Sol Galeri Bölümü */
+.gallerySection {
+    flex: 6;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.mainImageContainer {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.watermark {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.mainImage {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.navBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--primary-color);
+    transition: all 0.3s;
+    z-index: 10;
+}
+
+.navBtn:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.prevBtn {
+    left: 20px;
+}
+
+.nextBtn {
+    right: 20px;
+}
+
+.galleryTabs {
+    display: flex;
+    border-top: 1px solid #eaeaea;
+    border-bottom: 1px solid #eaeaea;
+    background: #fafafa;
+}
+
+.tabBtn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tabBtn:hover {
+    background: #f0f0f0;
+}
+
+.activeTab {
+    background: #fff;
+    border-bottom: 3px solid var(--primary-color);
+    margin-bottom: -1px;
+}
+
+.thumbnailGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background: #fff;
+}
+
+.thumbnailWrapper {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.thumbnailWrapper:hover {
+    border-color: #ccc;
+}
+
+.activeThumbnail {
+    border-color: var(--primary-color);
+}
+
+.thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.galleryFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid #eaeaea;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.galleryControls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.galleryControls button {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.galleryControls button:hover {
+    background: #f5f5f5;
+}
+
+.descriptionSection {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: var(--radius-md);
+    line-height: 1.6;
+    color: var(--text-main);
+}
+
+.descriptionSection h3 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: #1A5F7A;
+    border-bottom: 2px solid #eaeaea;
+    padding-bottom: 10px;
+}
+
+/* Sağ Detay Bölümü */
+.detailsSection {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+}
+
+.priceContainer {
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 2.2rem;
+    color: #1A5F7A;
+    /* Sitenin ana rengi var(--primary-color) a yakın logodaki renk */
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price span {
+    font-size: 1.4rem;
+}
+
+.breadcrumb {
+    font-size: 0.95rem;
+    color: #1A5F7A;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.breadcrumb a {
+    color: #1A5F7A;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.separator {
+    color: #ccc;
+    margin: 0 8px;
+}
+
+.tableContainer {
+    border-top: 2px solid #eaeaea;
+    margin-bottom: 20px;
+}
+
+.detailsTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.detailsTable tr {
+    border-bottom: 1px solid #eaeaea;
+}
+
+.detailsTable tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+.detailsTable tr:hover {
+    background-color: #f6f9fc;
+}
+
+.tableKey {
+    padding: 12px 10px;
+    font-weight: 600;
+    color: var(--text-main);
+    width: 45%;
+}
+
+.tableValue {
+    padding: 12px 10px;
+    color: var(--text-light);
+}
+
+.highlightRed {
+    color: #e53935;
+    font-weight: 600;
+}
+
+.actionLinks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.linkAction {
+    color: #1A5F7A;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.linkAction:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .contentLayout {
+        flex-direction: column;
+    }
+
+    .gallerySection,
+    .detailsSection {
+        flex: none;
+        width: 100%;
+    }
+
+    .mainImageContainer {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .mainImageContainer {
+        height: 300px;
+    }
+
+    .thumbnailGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .thumbnailGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .price {
+        font-size: 1.8rem;
+    }
+}
