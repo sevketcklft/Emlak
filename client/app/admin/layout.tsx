@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
@@ -12,11 +12,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const router = useRouter();
     const pathname = usePathname();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     // Login sayfasıysa menüsüz düz sayfa göster
     if (pathname === '/admin/login') {
         return <>{children}</>;
+    }
+
+    // Client-side auth kontrolü (middleware yerine)
+    useEffect(() => {
+        const token = localStorage.getItem('auth_token');
+        if (!token) {
+            router.push('/admin/login');
+        } else {
+            setIsAuthenticated(true);
+        }
+    }, [router]);
+
+    if (!isAuthenticated) {
+        return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>Yükleniyor...</div>;
     }
 
     return (
