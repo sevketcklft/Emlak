@@ -8,7 +8,7 @@ export default function CategorySection() {
   const [stats, setStats] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch('${process.env.NEXT_PUBLIC_API_URL}/listings/stats')
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/stats`)
       .then(res => res.json())
       .then(data => setStats(data))
       .catch(console.error);

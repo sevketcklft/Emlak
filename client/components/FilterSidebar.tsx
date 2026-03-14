@@ -27,7 +27,7 @@ export default function FilterSidebar() {
     const [selectedNeighborhood, setSelectedNeighborhood] = useState(searchParams?.get("neighborhood") || "");
 
     useEffect(() => {
-        fetch('${process.env.NEXT_PUBLIC_API_URL}/listings/locations')
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/locations`)
             .then(res => res.json())
             .then(data => {
                 setLocations(data);
