@@ -44,7 +44,11 @@ if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
 }
 
 // Serverless Export
+let cachedServer: any;
+
 export default async function handler(req: any, res: any) {
-  const expressApp = await bootstrap();
-  expressApp(req, res);
+  if (!cachedServer) {
+    cachedServer = await bootstrap();
+  }
+  return cachedServer(req, res);
 }
