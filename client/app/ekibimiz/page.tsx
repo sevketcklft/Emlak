@@ -3,7 +3,7 @@ export default function TeamPage() {
     const agent = {
         name: "Yasin Emlak",
         title: "Kurucu & Kıdemli Gayrimenkul Danışmanı",
-        image: "/photo.jpeg", // Profesyonel iş insanı görseli
+        image: "/crew.jpeg",
         phone: "+90 501 056 6767",
         email: "info@yasinemlak.com",
         bio: "Gayrimenkul sektöründe 15 yılı aşkın deneyimimle, müşterilerime en doğru yatırımı yapmaları konusunda rehberlik ediyorum. Sarıyer ve çevresindeki lüks konut piyasasında uzmanlaşmış bulunmaktayım. Amacım, her müşterimin ihtiyaçlarını tam olarak anlayıp, onlara özel ve kazançlı çözümler sunmaktır."
@@ -11,6 +11,16 @@ export default function TeamPage() {
 
     return (
         <main className="container" style={{ padding: '60px 20px' }}>
+            <style>{`
+                @media (max-width: 768px) {
+                    .agent-image-container { height: auto !important; aspect-ratio: 3/4 !important; }
+                    .agent-details { padding: 25px 20px !important; }
+                    .agent-details h2 { font-size: 1.5rem !important; }
+                    .agent-details h3 { font-size: 0.9rem !important; }
+                    .agent-details p { font-size: 0.95rem !important; }
+                    .page-header h1 { font-size: 1.8rem !important; }
+                }
+            `}</style>
             {/* Header Section */}
             <div className="page-header" style={{ textAlign: 'center', marginBottom: '50px' }}>
                 <h1 className="section-title" style={{
@@ -39,9 +49,10 @@ export default function TeamPage() {
                 {/* Büyük Görsel Alanı */}
                 <div className="agent-image-container" style={{
                     width: '100%',
-                    height: '500px', // Görseli oldukça büyük yaptık
+                    height: '500px',
                     position: 'relative',
-                    borderBottom: '4px solid var(--secondary-color)'
+                    borderBottom: '4px solid var(--secondary-color)',
+                    overflow: 'hidden'
                 }}>
                     <img
                         src={agent.image}

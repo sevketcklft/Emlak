@@ -12,6 +12,15 @@ export const metadata: Metadata = {
 export default function KurumsalPage() {
     return (
         <main className="container" style={{ padding: '60px 20px' }}>
+            <style>{`
+                @media (max-width: 768px) {
+                    .about-grid { gap: 30px !important; }
+                    .about-image { height: auto !important; aspect-ratio: 4/3 !important; }
+                    .about-image img { object-fit: contain !important; }
+                    .stats-section { padding: 30px 15px !important; gap: 25px !important; }
+                    .page-header h1 { font-size: 1.8rem !important; }
+                }
+            `}</style>
             {/* Header Section */}
             <div className="page-header" style={{ textAlign: 'center', marginBottom: '60px' }}>
                 <h1 className="section-title" style={{
@@ -49,7 +58,7 @@ export default function KurumsalPage() {
                     <img
                         src="/logo_2.jpeg"
                         alt="Ofisimiz"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
                     />
                 </div>
 
