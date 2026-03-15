@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import ContactForm from './ContactForm';
 
 export const metadata: Metadata = {
     title: 'İletişim - Yasin Emlak',
@@ -112,34 +113,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* İletişim Formu */}
-                <div className="contact-form-container" style={{
-                    backgroundColor: 'white',
-                    padding: '30px',
-                    borderRadius: 'var(--radius-lg)',
-                    boxShadow: 'var(--shadow-md)',
-                    border: '1px solid #eee'
-                }}>
-                    <h3 style={{ marginBottom: '20px', color: 'var(--primary-color)' }}>Mesaj Gönderin</h3>
-                    <form className="contact-form" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                        <div>
-                            <label style={{ display: 'block', marginBottom: '5px', fontWeight: 500 }}>Adınız Soyadınız</label>
-                            <input type="text" className="form-control" placeholder="Adınız" style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }} />
-                        </div>
-                        <div>
-                            <label style={{ display: 'block', marginBottom: '5px', fontWeight: 500 }}>E-posta Adresiniz</label>
-                            <input type="email" className="form-control" placeholder="ornek@email.com" style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }} />
-                        </div>
-                        <div>
-                            <label style={{ display: 'block', marginBottom: '5px', fontWeight: 500 }}>Telefon Numaranız</label>
-                            <input type="tel" className="form-control" placeholder="0555 ..." style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }} />
-                        </div>
-                        <div>
-                            <label style={{ display: 'block', marginBottom: '5px', fontWeight: 500 }}>Mesajınız</label>
-                            <textarea className="form-control" rows={5} placeholder="Mesajınız..." style={{ width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #ddd' }}></textarea>
-                        </div>
-                        <button type="submit" className="btn btn-primary" style={{ marginTop: '10px' }}>Gönder</button>
-                    </form>
-                </div>
+                <ContactForm />
             </div>
 
             {/* Harita */}

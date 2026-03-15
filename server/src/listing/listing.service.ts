@@ -12,7 +12,36 @@ export class ListingService {
         private listingRepository: Repository<Listing>,
     ) { }
 
+    private generateSlug(title: string, details?: any): string {
+        const trMap: Record<string, string> = {
+            'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u',
+            'Ç': 'c', 'Ğ': 'g', 'İ': 'i', 'Ö': 'o', 'Ş': 's', 'Ü': 'u',
+        };
+        const slugifiedTitle = title
+            .replace(/[çğıöşüÇĞİÖŞÜ]/g, match => trMap[match] || match)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-') // Noktalama ve boşlukları tireye çevir
+            .replace(/(^-|-$)+/g, ''); // Başta ve sonda kalkan tireleri sil
+
+        const uniqueIdentifier = details && details['İlan No']
+            ? details['İlan No'].replace(/[^a-zA-Z0-9]/g, '').toLowerCase()
+            : Date.now().toString(36); // Benzersizlik için ilan no veya timestamp
+
+        return `${slugifiedTitle}-${uniqueIdentifier}`;
+    }
+
     async onModuleInit() {
+        // Eski ilanlara (slug'ı olmayanlara) slug eklemek için migration:
+        const listingsWithoutSlug = await this.listingRepository
+            .createQueryBuilder('listing')
+            .where('listing.slug IS NULL')
+            .getMany();
+            
+        for (const listing of listingsWithoutSlug) {
+            listing.slug = this.generateSlug(listing.title, listing.details);
+            await this.listingRepository.save(listing);
+        }
+
         const count = await this.listingRepository.count();
         if (count === 0) {
             console.log('Seeding initial mock listings...');
@@ -126,6 +155,7 @@ export class ListingService {
 
             for (const item of MOCK_DATA) {
                 const listing = this.listingRepository.create(item);
+                listing.slug = this.generateSlug(listing.title, listing.details);
                 await this.listingRepository.save(listing);
             }
             console.log('Seeding completed.');
@@ -251,7 +281,12 @@ export class ListingService {
         return this.listingRepository.findOneBy({ id });
     }
 
+    findBySlug(slug: string): Promise<Listing | null> {
+        return this.listingRepository.findOneBy({ slug });
+    }
+
     create(listing: Listing): Promise<Listing> {
+        listing.slug = this.generateSlug(listing.title, listing.details);
         return this.listingRepository.save(listing);
     }
 

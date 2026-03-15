@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, Play, Share2, Heart, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, Play, Share2, Check, Link as LinkIcon } from 'lucide-react';
 import styles from './Detail.module.css';
 
 interface ImageGalleryProps {
@@ -67,11 +67,51 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
 }
 
 export function ListingActions() {
+    const [copied, setCopied] = useState(false);
+
+    const handleShare = async () => {
+        const url = window.location.href;
+        const title = document.title;
+
+        // Web Share API destekleniyorsa (mobil cihazlar vb.)
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title,
+                    text: `${title} - Yasin Emlak'ta bu ilanı inceleyin`,
+                    url,
+                });
+                return;
+            } catch (err) {
+                // Kullanıcı paylaşımı iptal etti — fallback'e düş
+                if ((err as DOMException)?.name === 'AbortError') return;
+            }
+        }
+
+        // Fallback: URL'yi panoya kopyala
+        try {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2500);
+        } catch {
+            // Son çare: prompt ile göster
+            window.prompt('İlan linkini kopyalayın:', url);
+        }
+    };
+
     return (
         <div style={{ display: 'flex', gap: '15px' }}>
-            <button className={styles.actionBtn}><Heart size={20} /> Favorilere Ekle</button>
-            <button className={styles.actionBtn}><Share2 size={20} /> Paylaş</button>
-            <button className={styles.actionBtn}><AlertTriangle size={20} /> İlanı Şikayet Et</button>
+            <button className={styles.actionBtn} onClick={handleShare} aria-label="İlanı paylaş">
+                {copied ? (
+                    <>
+                        <Check size={20} style={{ color: '#25D366' }} /> Kopyalandı!
+                    </>
+                ) : (
+                    <>
+                        <Share2 size={20} /> Paylaş
+                    </>
+                )}
+            </button>
         </div>
     );
 }

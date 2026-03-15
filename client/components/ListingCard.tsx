@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 interface ListingCardProps {
     id: number;
+    slug?: string;
     title: string;
     price: string;
     image: string;
@@ -32,7 +33,7 @@ export default function ListingCard({ listing }: { listing: ListingCardProps }) 
                 </div>
             </div>
             <div className="card-footer">
-                <Link href={`/ilanlar/${listing.id}`} className="btn-card">Detayları Gör</Link>
+                <Link href={`/ilanlar/${listing.slug || listing.id}`} className="btn-card">Detayları Gör</Link>
             </div>
         </div>
     );

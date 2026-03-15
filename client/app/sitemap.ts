@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (res.ok) {
             const listings = await res.json();
             listingPages = listings.map((listing: any) => ({
-                url: `${BASE_URL}/ilanlar/${listing.id}`,
+                url: `${BASE_URL}/ilanlar/${listing.slug || listing.id}`,
                 lastModified: new Date(),
                 changeFrequency: 'weekly' as const,
                 priority: listing.isDeal ? 0.9 : 0.8,

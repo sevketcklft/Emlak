@@ -5,6 +5,9 @@ export class Listing {
     @PrimaryGeneratedColumn()
     id: number;
 
+    @Column({ unique: true, nullable: true })
+    slug: string;
+
     @Column()
     title: string;
 

@@ -23,6 +23,11 @@ export class ListingController {
         return this.listingService.getStats();
     }
 
+    @Get('slug/:slug')
+    findBySlug(@Param('slug') slug: string): Promise<Listing | null> {
+        return this.listingService.findBySlug(slug);
+    }
+
     @Get(':id')
     findOne(@Param('id') id: string): Promise<Listing | null> {
         return this.listingService.findOne(+id);
@@ -34,6 +39,17 @@ export class ListingController {
     @Post(':id/view')
     async incrementViewCount(@Param('id') id: string) {
         await this.listingService.incrementViewCount(+id);
+        return { success: true };
+    }
+
+    @UseGuards(ThrottlerGuard)
+    @Throttle({ default: { limit: 1, ttl: 3600000 } })
+    @Post('slug/:slug/view')
+    async incrementViewCountBySlug(@Param('slug') slug: string) {
+        const listing = await this.listingService.findBySlug(slug);
+        if (listing) {
+            await this.listingService.incrementViewCount(listing.id);
+        }
         return { success: true };
     }
 

@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from 'react';
 
 interface Listing {
     id: number;
+    slug?: string;
     title: string;
     price: string;
     image: string;

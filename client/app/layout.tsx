@@ -49,6 +49,9 @@ export const metadata: Metadata = {
     creator: '@YasinEmlak',
   },
   alternates: { canonical: BASE_URL },
+  icons: {
+    icon: '/icon.ico',
+  },
 };
 
 export default function RootLayout({

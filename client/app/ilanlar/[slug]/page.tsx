@@ -1,15 +1,15 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { RotateCcw, AlertTriangle } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import styles from './Detail.module.css';
 import ImageGallery, { ListingActions } from './ImageGallery';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
-async function getListing(id: string) {
+async function getListing(slug: string) {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/${id}`, { cache: 'no-store' });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/slug/${slug}`, { cache: 'no-store' });
         if (!res.ok) return null;
         return res.json();
     } catch {
@@ -18,9 +18,9 @@ async function getListing(id: string) {
 }
 
 // ─── Dinamik metadata üretimi ───────────────────────────
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-    const { id } = await params;
-    const listing = await getListing(id);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+    const { slug } = await params;
+    const listing = await getListing(slug);
 
     if (!listing) {
         return { title: 'İlan Bulunamadı | Yasin Emlak' };
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
             ? listing.description.slice(0, 155) + (listing.description.length > 155 ? '...' : '')
             : `${locationStr} bölgesinde ${listing.type} ${listing.category} ilanı. ${listing.rooms || ''} ${listing.area ? listing.area + ' m²' : ''}. Fiyat: ${listing.price} ${listing.currency}.`.trim();
 
-    const canonicalUrl = `${BASE_URL}/ilanlar/${id}`;
+    const canonicalUrl = `${BASE_URL}/ilanlar/${slug}`;
 
     return {
         title,
@@ -70,14 +70,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 // ─── Sayfa bileşeni (Server Side) ──────────────────────
-export default async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params;
-    const listing = await getListing(id);
+export default async function ListingDetail({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const listing = await getListing(slug);
 
     if (!listing) notFound();
 
     // View count artır (fire-and-forget)
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/${id}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
 
     const images = listing.images && listing.images.length > 0 ? listing.images : [listing.image];
     const details = listing.details || {};
@@ -90,7 +90,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
         '@type': 'RealEstateListing',
         name: listing.title,
         description: listing.description || `${locationStr} bölgesinde ${listing.type} ${listing.category} ilanı.`,
-        url: `${BASE_URL} / ilanlar / ${id}`,
+        url: `${BASE_URL}/ilanlar/${slug}`,
         image: images,
         offers: {
             '@type': 'Offer',
@@ -185,12 +185,6 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
                         <Link href="#" className={styles.linkAction}>Emlak Endeksi</Link>
                         <span className={styles.separator}>|</span>
                         <Link href="#" className={styles.linkAction}>Emlak Kiralama Rehberi</Link>
-                    </div>
-
-                    <div style={{ marginTop: '20px', textAlign: 'right' }}>
-                        <Link href="#" className={styles.actionBtn} style={{ display: 'inline-flex' }}>
-                            <AlertTriangle size={14} style={{ marginTop: '-2px' }} /> İlan İle İlgili Şikayetim Var
-                        </Link>
                     </div>
                 </div>
             </div>
