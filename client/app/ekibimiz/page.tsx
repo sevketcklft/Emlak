@@ -13,7 +13,6 @@ export default function TeamPage() {
         <main className="container" style={{ padding: '60px 20px' }}>
             <style>{`
                 @media (max-width: 768px) {
-                    .agent-image-container { height: auto !important; aspect-ratio: 3/4 !important; }
                     .agent-details { padding: 25px 20px !important; }
                     .agent-details h2 { font-size: 1.5rem !important; }
                     .agent-details h3 { font-size: 0.9rem !important; }
@@ -49,19 +48,18 @@ export default function TeamPage() {
                 {/* Büyük Görsel Alanı */}
                 <div className="agent-image-container" style={{
                     width: '100%',
-                    height: '500px',
                     position: 'relative',
                     borderBottom: '4px solid var(--secondary-color)',
-                    overflow: 'hidden'
+                    backgroundColor: '#f5f5f5'
                 }}>
                     <img
                         src={agent.image}
                         alt={agent.name}
                         style={{
                             width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            objectPosition: 'top center' // Yüzün görünmesi için
+                            height: 'auto',
+                            display: 'block',
+                            objectFit: 'contain'
                         }}
                     />
                 </div>

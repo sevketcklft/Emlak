@@ -15,8 +15,6 @@ export default function KurumsalPage() {
             <style>{`
                 @media (max-width: 768px) {
                     .about-grid { gap: 30px !important; }
-                    .about-image { height: auto !important; aspect-ratio: 4/3 !important; }
-                    .about-image img { object-fit: contain !important; }
                     .stats-section { padding: 30px 15px !important; gap: 25px !important; }
                     .page-header h1 { font-size: 1.8rem !important; }
                 }
@@ -50,15 +48,15 @@ export default function KurumsalPage() {
                 {/* Image Side */}
                 <div className="about-image" style={{
                     position: 'relative',
-                    height: '400px',
                     borderRadius: 'var(--radius-lg)',
                     overflow: 'hidden',
-                    boxShadow: 'var(--shadow-lg)'
+                    boxShadow: 'var(--shadow-lg)',
+                    backgroundColor: '#f5f5f5'
                 }}>
                     <img
                         src="/logo_2.jpeg"
                         alt="Ofisimiz"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                        style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }}
                     />
                 </div>
 
