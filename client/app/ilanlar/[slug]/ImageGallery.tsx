@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Maximize2, Play, Share2, Check, Link as LinkIcon } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight, Maximize2, Play, Share2, Check, X } from 'lucide-react';
 import styles from './Detail.module.css';
 
 interface ImageGalleryProps {
@@ -11,13 +11,30 @@ interface ImageGalleryProps {
 
 export default function ImageGallery({ images, title }: ImageGalleryProps) {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [isFullscreen, setIsFullscreen] = useState(false);
 
-    const nextImage = () => setActiveIndex((prev) => (prev + 1) % images.length);
-    const prevImage = () => setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+    const nextImage = (e?: React.MouseEvent) => {
+        if (e) e.stopPropagation();
+        setActiveIndex((prev) => (prev + 1) % images.length);
+    };
+    const prevImage = (e?: React.MouseEvent) => {
+        if (e) e.stopPropagation();
+        setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+    };
+
+    // Prevent body scroll when modal is open
+    useEffect(() => {
+        if (isFullscreen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        return () => { document.body.style.overflow = ''; };
+    }, [isFullscreen]);
 
     return (
         <div className={styles.gallerySection}>
-            <div className={styles.mainImageContainer}>
+            <div className={styles.mainImageContainer} onClick={() => setIsFullscreen(true)} style={{ cursor: 'pointer' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     src={images[activeIndex]}
@@ -62,6 +79,38 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
                     <button onClick={nextImage} aria-label="Sonraki"><ChevronRight size={16} /></button>
                 </div>
             </div>
+
+            {/* Fullscreen Overlay Modal */}
+            {isFullscreen && (
+                <div className={styles.fullscreenOverlay} onClick={() => setIsFullscreen(false)}>
+                    <button className={styles.closeBtn} onClick={() => setIsFullscreen(false)} aria-label="Kapat">
+                        <X size={32} />
+                    </button>
+                    
+                    <div className={styles.fullscreenContent} onClick={(e) => e.stopPropagation()}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={images[activeIndex]}
+                            alt={`${title} - Tam Ekran ${activeIndex + 1}`}
+                            className={styles.fullscreenImage}
+                        />
+
+                        {images.length > 1 && (
+                            <>
+                                <button className={`${styles.navBtn} ${styles.prevBtn}`} onClick={prevImage} aria-label="Önceki">
+                                    <ChevronLeft size={40} />
+                                </button>
+                                <button className={`${styles.navBtn} ${styles.nextBtn}`} onClick={nextImage} aria-label="Sonraki">
+                                    <ChevronRight size={40} />
+                                </button>
+                            </>
+                        )}
+                        <div className={styles.fullscreenCounter}>
+                            {activeIndex + 1} / {images.length}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

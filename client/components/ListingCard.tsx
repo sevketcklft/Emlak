@@ -15,7 +15,7 @@ interface ListingCardProps {
 
 export default function ListingCard({ listing }: { listing: ListingCardProps }) {
     return (
-        <div className="listing-card">
+        <Link href={`/ilanlar/${listing.slug || listing.id}`} className="listing-card">
             <div className="card-image">
                 <span className={`status-badge ${listing.type === 'Satılık' ? 'sale' : 'rent'}`}>
                     {listing.type}
@@ -33,8 +33,8 @@ export default function ListingCard({ listing }: { listing: ListingCardProps }) 
                 </div>
             </div>
             <div className="card-footer">
-                <Link href={`/ilanlar/${listing.slug || listing.id}`} className="btn-card">Detayları Gör</Link>
+                <span className="btn-card">Detayları Gör</span>
             </div>
-        </div>
+        </Link>
     );
 }
