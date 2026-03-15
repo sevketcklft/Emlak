@@ -383,14 +383,8 @@ ul {
 /* --- Mobile Grid Adjustments --- */
 @media (max-width: 768px) {
   .listings-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px; /* Smaller gap on mobile */
-  }
-}
-
-@media (max-width: 400px) {
-  .listings-grid {
-    grid-template-columns: 1fr; /* 1 column only for very small phones (<400px) */
+    grid-template-columns: minmax(280px, 400px);
+    justify-content: center;
   }
 }
 /* ------------------------------- */
@@ -419,7 +413,7 @@ ul {
 
 @media (max-width: 768px) {
   .card-image {
-    height: 160px; /* Reduce image height so it doesnt look distorted when card width is halved */
+    height: 200px; /* Adapted for full-width single column */
   }
 }
 
@@ -504,40 +498,19 @@ ul {
   gap: 5px;
 }
 
-/* Adjust text sizes for 2-column mobile view */
+/* Adjust styles for 1-column mobile view to keep it clean */
 @media (max-width: 768px) {
   .card-content {
-    padding: 12px;
+    padding: 15px;
   }
   .card-content h3 {
-    font-size: 1rem;
-    margin-bottom: 5px;
+    font-size: 1.15rem;
   }
   .card-content .location {
-    font-size: 0.8rem;
-    margin-bottom: 10px;
+    font-size: 0.9rem;
   }
   .features {
-    font-size: 0.75rem;
-    padding-top: 10px;
-  }
-  .price-tag {
     font-size: 0.85rem;
-    padding: 4px 8px;
-    bottom: 10px;
-    right: 10px;
-  }
-  .status-badge {
-    font-size: 0.7rem;
-    padding: 4px 8px;
-    top: 10px;
-    left: 10px;
-  }
-  .btn-card {
-    font-size: 0.8rem;
-  }
-  .card-footer {
-    padding: 10px;
   }
 }
 
