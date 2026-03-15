@@ -13,7 +13,7 @@ export default function Home() {
   const [listings, setListings] = useState<any[]>([]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings`)
       .then(res => res.json())
       .then(data => setListings(data))
       .catch(console.error);

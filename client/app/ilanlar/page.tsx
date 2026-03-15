@@ -65,7 +65,7 @@ export default async function ListingsPage(props: { searchParams: Promise<{ [key
 
     let filteredListings = [];
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings?${queryParams.toString()}`, { cache: 'no-store' });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings?${queryParams.toString()}`, { cache: 'no-store' });
         if (res.ok) {
             filteredListings = await res.json();
         }

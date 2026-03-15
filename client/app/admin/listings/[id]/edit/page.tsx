@@ -5,7 +5,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import { authFetch } from '@/lib/authFetch';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
 
 export default function EditListing() {
     const router = useRouter();

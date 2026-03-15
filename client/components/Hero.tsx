@@ -34,7 +34,7 @@ export default function Hero() {
     const [selectedNeighborhood, setSelectedNeighborhood] = useState("");
 
     useEffect(() => {
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/locations`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/locations`)
             .then(res => res.json())
             .then(data => {
                 setLocations(data);

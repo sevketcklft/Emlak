@@ -9,7 +9,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 async function getListing(slug: string) {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/slug/${slug}`, { cache: 'no-store' });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/slug/${slug}`, { cache: 'no-store' });
         if (!res.ok) return null;
         return res.json();
     } catch {
@@ -77,7 +77,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
     if (!listing) notFound();
 
     // View count artır (fire-and-forget)
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
 
     const images = listing.images && listing.images.length > 0 ? listing.images : [listing.image];
     const details = listing.details || {};
