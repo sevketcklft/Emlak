@@ -79,25 +79,36 @@ export default function CreateListing() {
         try {
             const finalImageUrls: string[] = [];
 
-            // 1. Upload new files and collect URLs
-            for (const photo of photos) {
-                if (photo.type === 'file') {
-                    const formData = new FormData();
-                    formData.append('file', photo.value);
+            // Collect file-type photos and url-type photos separately
+            const filePhotos = photos.filter(p => p.type === 'file');
+            const urlPhotos = photos.filter(p => p.type === 'url');
 
-                    const uploadRes = await authFetch(`${API_URL}/upload/image`, {
-                        method: 'POST',
-                        body: formData
-                    });
+            // 1. Upload all files in a single bulk request (parallel on server)
+            if (filePhotos.length > 0) {
+                const formData = new FormData();
+                filePhotos.forEach(photo => {
+                    formData.append('files', photo.value);
+                });
 
-                    if (uploadRes.ok) {
-                        const uploadData = await uploadRes.json();
-                        finalImageUrls.push(uploadData.url);
-                    }
+                const uploadRes = await authFetch(`${API_URL}/upload/images`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (uploadRes.ok) {
+                    const uploadData = await uploadRes.json();
+                    finalImageUrls.push(...uploadData.urls);
                 } else {
-                    finalImageUrls.push(photo.value);
+                    alert('Fotoğraf yüklenirken bir hata oluştu.');
+                    setLoading(false);
+                    return;
                 }
             }
+
+            // 2. Add URL-type photos directly
+            urlPhotos.forEach(photo => {
+                finalImageUrls.push(photo.value);
+            });
 
             // Combine details
             const area = details['m² (Brüt)'] || details['m²'] || details['m² (Net)'] || '';

@@ -20,7 +20,7 @@ const multerOptions = {
     },
     limits: {
         fileSize: MAX_FILE_SIZE,
-        files: 10,
+        files: 30,
     },
 };
 
@@ -45,7 +45,7 @@ export class UploadController {
     }
 
     @Post('images')
-    @UseInterceptors(FilesInterceptor('files', 10, multerOptions))
+    @UseInterceptors(FilesInterceptor('files', 30, multerOptions))
     async uploadFiles(@UploadedFiles() files: Array<Express.Multer.File>) {
         if (!files || files.length === 0) throw new BadRequestException('Dosya yüklenemedi.');
 

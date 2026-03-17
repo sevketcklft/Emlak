@@ -111,23 +111,34 @@ export default function EditListing() {
         try {
             const finalImageUrls: string[] = [];
 
-            // 1. Upload new files and collect URLs
-            for (const photo of photos) {
-                if (photo.type === 'file') {
-                    const formData = new FormData();
-                    formData.append('file', photo.value);
+            // Separate photos by type
+            const filePhotos = photos.filter(p => p.type === 'file');
+            const existingAndUrlPhotos = photos.filter(p => p.type !== 'file');
 
-                    const uploadRes = await authFetch(`${API_URL}/upload/image`, {
-                        method: 'POST',
-                        body: formData
-                    });
+            // 1. Keep existing and URL photos in order
+            existingAndUrlPhotos.forEach(photo => {
+                finalImageUrls.push(photo.value);
+            });
 
-                    if (uploadRes.ok) {
-                        const uploadData = await uploadRes.json();
-                        finalImageUrls.push(uploadData.url);
-                    }
+            // 2. Upload all new files in a single bulk request (parallel on server)
+            if (filePhotos.length > 0) {
+                const formData = new FormData();
+                filePhotos.forEach(photo => {
+                    formData.append('files', photo.value);
+                });
+
+                const uploadRes = await authFetch(`${API_URL}/upload/images`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (uploadRes.ok) {
+                    const uploadData = await uploadRes.json();
+                    finalImageUrls.push(...uploadData.urls);
                 } else {
-                    finalImageUrls.push(photo.value);
+                    alert('Fotoğraf yüklenirken bir hata oluştu.');
+                    setLoading(false);
+                    return;
                 }
             }
 
