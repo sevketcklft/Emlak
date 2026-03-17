@@ -52,10 +52,10 @@ export class ListingService {
                     title: "İstanbul, Sarıyer'de Lüks Villa",
                     price: "12.500.000",
                     currency: "TL",
-                    image: "http://localhost:3001/uploads/villa-1.jpg",
+                    image: "https://yasin-emlak-backend.vercel.app/uploads/villa-1.jpg",
                     images: [
-                        "http://localhost:3001/uploads/villa-1.jpg",
-                        "http://localhost:3001/uploads/villa-1.jpg"
+                        "https://yasin-emlak-backend.vercel.app/uploads/villa-1.jpg",
+                        "https://yasin-emlak-backend.vercel.app/uploads/villa-1.jpg"
                     ],
                     type: "Satılık",
                     category: 'Konut',
@@ -79,9 +79,9 @@ export class ListingService {
                     title: "Kadıköy Merkezde 2+1 Daire",
                     price: "35.000",
                     currency: "TL",
-                    image: "http://localhost:3001/uploads/daire-1.jpg",
+                    image: "https://yasin-emlak-backend.vercel.app/uploads/daire-1.jpg",
                     images: [
-                        "http://localhost:3001/uploads/daire-1.jpg"
+                        "https://yasin-emlak-backend.vercel.app/uploads/daire-1.jpg"
                     ],
                     type: "Kiralık",
                     category: 'Konut',
@@ -105,9 +105,9 @@ export class ListingService {
                     title: "Maslak Plaza Katı Ofis",
                     price: "45.000",
                     currency: "TL",
-                    image: "http://localhost:3001/uploads/ofis-1.jpg",
+                    image: "https://yasin-emlak-backend.vercel.app/uploads/ofis-1.jpg",
                     images: [
-                        "http://localhost:3001/uploads/ofis-1.jpg"
+                        "https://yasin-emlak-backend.vercel.app/uploads/ofis-1.jpg"
                     ],
                     type: "Kiralık",
                     category: 'İşyeri',
@@ -131,9 +131,9 @@ export class ListingService {
                     title: "Silivri'de İmarlı Arsa",
                     price: "3.200.000",
                     currency: "TL",
-                    image: "http://localhost:3001/uploads/arsa-1.jpg",
+                    image: "https://yasin-emlak-backend.vercel.app/uploads/arsa-1.jpg",
                     images: [
-                        "http://localhost:3001/uploads/arsa-1.jpg"
+                        "https://yasin-emlak-backend.vercel.app/uploads/arsa-1.jpg"
                     ],
                     type: "Satılık",
                     category: 'Arsa',
