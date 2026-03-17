@@ -11,6 +11,7 @@ export default function EditListing() {
     const router = useRouter();
     const params = useParams();
     const [loading, setLoading] = useState(false);
+    const [uploadStatus, setUploadStatus] = useState('');
     const [initialLoading, setInitialLoading] = useState(true);
 
     // Core fields
@@ -120,27 +121,38 @@ export default function EditListing() {
                 finalImageUrls.push(photo.value);
             });
 
-            // 2. Upload all new files in a single bulk request (parallel on server)
+            // 2. Upload new files in chunks to avoid serverless timeout
             if (filePhotos.length > 0) {
-                const formData = new FormData();
-                filePhotos.forEach(photo => {
-                    formData.append('files', photo.value);
-                });
+                const CHUNK_SIZE = 5;
+                let uploadedCount = 0;
+                setUploadStatus(`Fotoğraflar yükleniyor (${uploadedCount}/${filePhotos.length})...`);
+                
+                for (let i = 0; i < filePhotos.length; i += CHUNK_SIZE) {
+                    const chunk = filePhotos.slice(i, i + CHUNK_SIZE);
+                    const formData = new FormData();
+                    chunk.forEach(photo => {
+                        formData.append('files', photo.value);
+                    });
 
-                const uploadRes = await authFetch(`${API_URL}/upload/images`, {
-                    method: 'POST',
-                    body: formData
-                });
+                    const uploadRes = await authFetch(`${API_URL}/upload/images`, {
+                        method: 'POST',
+                        body: formData
+                    });
 
-                if (uploadRes.ok) {
-                    const uploadData = await uploadRes.json();
-                    finalImageUrls.push(...uploadData.urls);
-                } else {
-                    alert('Fotoğraf yüklenirken bir hata oluştu.');
-                    setLoading(false);
-                    return;
+                    if (uploadRes.ok) {
+                        const uploadData = await uploadRes.json();
+                        finalImageUrls.push(...uploadData.urls);
+                        uploadedCount += chunk.length;
+                        setUploadStatus(`Fotoğraflar yükleniyor (${Math.min(uploadedCount, filePhotos.length)}/${filePhotos.length})...`);
+                    } else {
+                        alert('Fotoğrafların bir kısmı yüklenirken hata oluştu.');
+                        setLoading(false);
+                        setUploadStatus('');
+                        return;
+                    }
                 }
             }
+            setUploadStatus('İlan güncelleniyor...');
 
             const area = details['m² (Brüt)'] || details['m²'] || details['m² (Net)'] || '';
             const rooms = details['Oda Sayısı'] || '';
@@ -310,7 +322,7 @@ export default function EditListing() {
                     </div>
 
                     <button disabled={loading} type="submit" style={{ padding: '15px 30px', backgroundColor: '#4fd1c5', color: 'white', border: 'none', borderRadius: '5px', fontWeight: 'bold', fontSize: '1.1rem', cursor: loading ? 'not-allowed' : 'pointer', width: '100%' }}>
-                        {loading ? 'Güncelleniyor...' : 'Değişiklikleri Kaydet'}
+                        {loading ? (uploadStatus || 'Güncelleniyor...') : 'Değişiklikleri Kaydet'}
                     </button>
                 </form>
             </div>

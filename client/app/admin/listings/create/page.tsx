@@ -10,6 +10,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.
 export default function CreateListing() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
+    const [uploadStatus, setUploadStatus] = useState('');
 
     // Core fields
     const [title, setTitle] = useState('');
@@ -83,27 +84,38 @@ export default function CreateListing() {
             const filePhotos = photos.filter(p => p.type === 'file');
             const urlPhotos = photos.filter(p => p.type === 'url');
 
-            // 1. Upload all files in a single bulk request (parallel on server)
+            // 1. Upload files in chunks to avoid serverless timeout
             if (filePhotos.length > 0) {
-                const formData = new FormData();
-                filePhotos.forEach(photo => {
-                    formData.append('files', photo.value);
-                });
+                const CHUNK_SIZE = 5;
+                let uploadedCount = 0;
+                setUploadStatus(`Fotoğraflar yükleniyor (${uploadedCount}/${filePhotos.length})...`);
+                
+                for (let i = 0; i < filePhotos.length; i += CHUNK_SIZE) {
+                    const chunk = filePhotos.slice(i, i + CHUNK_SIZE);
+                    const formData = new FormData();
+                    chunk.forEach(photo => {
+                        formData.append('files', photo.value);
+                    });
 
-                const uploadRes = await authFetch(`${API_URL}/upload/images`, {
-                    method: 'POST',
-                    body: formData
-                });
+                    const uploadRes = await authFetch(`${API_URL}/upload/images`, {
+                        method: 'POST',
+                        body: formData
+                    });
 
-                if (uploadRes.ok) {
-                    const uploadData = await uploadRes.json();
-                    finalImageUrls.push(...uploadData.urls);
-                } else {
-                    alert('Fotoğraf yüklenirken bir hata oluştu.');
-                    setLoading(false);
-                    return;
+                    if (uploadRes.ok) {
+                        const uploadData = await uploadRes.json();
+                        finalImageUrls.push(...uploadData.urls);
+                        uploadedCount += chunk.length;
+                        setUploadStatus(`Fotoğraflar yükleniyor (${Math.min(uploadedCount, filePhotos.length)}/${filePhotos.length})...`);
+                    } else {
+                        alert('Fotoğrafların bir kısmı yüklenirken hata oluştu.');
+                        setLoading(false);
+                        setUploadStatus('');
+                        return;
+                    }
                 }
             }
+            setUploadStatus('İlan kaydediliyor...');
 
             // 2. Add URL-type photos directly
             urlPhotos.forEach(photo => {
@@ -280,7 +292,7 @@ export default function CreateListing() {
                     </div>
 
                     <button disabled={loading} type="submit" style={{ padding: '15px 30px', backgroundColor: '#4fd1c5', color: 'white', border: 'none', borderRadius: '5px', fontWeight: 'bold', fontSize: '1.1rem', cursor: loading ? 'not-allowed' : 'pointer', width: '100%' }}>
-                        {loading ? 'İlan Ekleniyor...' : 'İlanı Kaydet'}
+                        {loading ? (uploadStatus || 'İlan Ekleniyor...') : 'İlanı Kaydet'}
                     </button>
                 </form>
             </div>
