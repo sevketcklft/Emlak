@@ -121,7 +121,7 @@ export default function EditListing() {
                 finalImageUrls.push(photo.value);
             });
 
-            // 2. Upload new files in chunks to avoid serverless timeout
+            // 2. Upload new files in chunks to avoid serverless timeout & 4.5MB limits
             if (filePhotos.length > 0) {
                 const CHUNK_SIZE = 5;
                 let uploadedCount = 0;
@@ -129,23 +129,32 @@ export default function EditListing() {
                 
                 for (let i = 0; i < filePhotos.length; i += CHUNK_SIZE) {
                     const chunk = filePhotos.slice(i, i + CHUNK_SIZE);
-                    const formData = new FormData();
-                    chunk.forEach(photo => {
-                        formData.append('files', photo.value);
+                    
+                    const uploadPromises = chunk.map(async (photo) => {
+                        const formData = new FormData();
+                        formData.append('file', photo.value);
+                        
+                        const res = await authFetch(`${API_URL}/upload/image`, {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        if (!res.ok) throw new Error('Yükleme hatası');
+                        return res.json();
                     });
 
-                    const uploadRes = await authFetch(`${API_URL}/upload/images`, {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    if (uploadRes.ok) {
-                        const uploadData = await uploadRes.json();
-                        finalImageUrls.push(...uploadData.urls);
+                    try {
+                        const results = await Promise.all(uploadPromises);
+                        results.forEach(data => {
+                            if (data && data.url) {
+                                finalImageUrls.push(data.url);
+                            }
+                        });
+                        
                         uploadedCount += chunk.length;
                         setUploadStatus(`Fotoğraflar yükleniyor (${Math.min(uploadedCount, filePhotos.length)}/${filePhotos.length})...`);
-                    } else {
-                        alert('Fotoğrafların bir kısmı yüklenirken hata oluştu.');
+                    } catch (err) {
+                        alert('Fotoğrafların bir kısmı yüklenirken hata oluştu. Lütfen dosya boyutlarını kontrol edin (Büyük dosyalar yüklenemez).');
                         setLoading(false);
                         setUploadStatus('');
                         return;
