@@ -19,11 +19,11 @@ export default function Home() {
       .catch(console.error);
   }, []);
 
-  const deals = listings.filter(l => l.isDeal).slice(0, 3);
-  const newListings = listings.filter(l => l.isNew).slice(0, 3);
-  const residential = listings.filter(l => l.category === 'Konut').slice(0, 3);
-  const commercial = listings.filter(l => l.category === 'İşyeri').slice(0, 3);
-  const land = listings.filter(l => l.category === 'Arsa').slice(0, 3);
+  const deals = listings.filter(l => l.isDeal).sort((a, b) => b.id - a.id).slice(0, 6);
+  const newListings = [...listings].sort((a, b) => b.id - a.id).slice(0, 6);
+  const residential = listings.filter(l => l.category === 'Konut').sort((a, b) => b.id - a.id).slice(0, 6);
+  const commercial = listings.filter(l => l.category === 'İşyeri').sort((a, b) => b.id - a.id).slice(0, 6);
+  const land = listings.filter(l => l.category === 'Arsa').sort((a, b) => b.id - a.id).slice(0, 6);
 
   const handleFinishLoading = () => {
     setIsLoading(false);
@@ -39,11 +39,17 @@ export default function Home() {
           <CategorySection />
 
           <div style={{ paddingBottom: '0' }}>
-            <ListingSection title="AYIN FIRSATLARI" listings={[...deals, ...deals]} linkTo="/ilanlar?cat=firsatlar" variant="white" />
-            <ListingSection title="YENİ İLANLAR" listings={[...newListings, ...newListings]} linkTo="/ilanlar?sort=new" variant="light" />
-            <ListingSection title="KONUT İLANLARI" listings={[...residential, ...residential]} linkTo="/ilanlar?cat=konut" variant="white" />
-            <ListingSection title="İŞYERİ İLANLARI" listings={[...commercial, ...commercial]} linkTo="/ilanlar?cat=isyeri" variant="light" />
-            <ListingSection title="ARSA İLANLARI" listings={[...land, ...land]} linkTo="/ilanlar?cat=arsa" variant="white" />
+            <ListingSection title="AYIN FIRSATLARI" listings={deals.length > 0 ? (deals.length < 4 ? [...deals, ...deals] : deals) : []} linkTo="/ilanlar?cat=firsatlar" variant="white" />
+            <ListingSection title="YENİ İLANLAR" listings={newListings.length > 0 ? (newListings.length < 4 ? [...newListings, ...newListings] : newListings) : []} linkTo="/ilanlar" variant="light" />
+            {residential.length > 0 && (
+              <ListingSection title="KONUT İLANLARI" listings={residential.length < 4 ? [...residential, ...residential] : residential} linkTo="/ilanlar?cat=konut" variant="white" />
+            )}
+            {commercial.length > 0 && (
+              <ListingSection title="İŞYERİ İLANLARI" listings={commercial.length < 4 ? [...commercial, ...commercial] : commercial} linkTo="/ilanlar?cat=isyeri" variant="light" />
+            )}
+            {land.length > 0 && (
+              <ListingSection title="ARSA İLANLARI" listings={land.length < 4 ? [...land, ...land] : land} linkTo="/ilanlar?cat=arsa" variant="white" />
+            )}
           </div>
         </main>
       )}
