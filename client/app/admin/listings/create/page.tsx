@@ -11,6 +11,7 @@ export default function CreateListing() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [uploadStatus, setUploadStatus] = useState('');
+    const [draggedIdx, setDraggedIdx] = useState<number | null>(null);
 
     // Core fields
     const [title, setTitle] = useState('');
@@ -281,7 +282,22 @@ export default function CreateListing() {
                         {photos.length > 0 && (
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', marginTop: '10px' }}>
                                 {photos.map((photo, idx) => (
-                                    <div key={idx} style={{ position: 'relative', width: '120px', height: '90px', border: idx === 0 ? '3px solid #4fd1c5' : '1px solid #ddd', borderRadius: '5px', overflow: 'hidden' }}>
+                                    <div 
+                                        key={idx} 
+                                        draggable
+                                        onDragStart={() => setDraggedIdx(idx)}
+                                        onDragOver={(e) => e.preventDefault()}
+                                        onDrop={(e) => {
+                                            e.preventDefault();
+                                            if (draggedIdx === null || draggedIdx === idx) return;
+                                            const newPhotos = [...photos];
+                                            const [draggedItem] = newPhotos.splice(draggedIdx, 1);
+                                            newPhotos.splice(idx, 0, draggedItem);
+                                            setPhotos(newPhotos);
+                                            setDraggedIdx(null);
+                                        }}
+                                        style={{ position: 'relative', width: '120px', height: '90px', border: idx === 0 ? '3px solid #4fd1c5' : (draggedIdx === idx ? '2px dashed #a0aec0' : '1px solid #ddd'), borderRadius: '5px', overflow: 'hidden', cursor: 'grab', opacity: draggedIdx === idx ? 0.5 : 1 }}
+                                    >
                                         {idx === 0 && <div style={{ position: 'absolute', top: 0, left: 0, backgroundColor: '#4fd1c5', color: 'white', fontSize: '12px', padding: '2px 6px', zIndex: 10 }}>Kapak</div>}
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={photo.preview} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />

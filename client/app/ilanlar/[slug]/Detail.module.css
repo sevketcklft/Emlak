@@ -16,7 +16,7 @@
 .title {
     font-size: 1.8rem;
     color: var(--text-main);
-    font-family: 'Playfair Display', serif;
+    font-family: 'Roboto', sans-serif;
     font-weight: 700;
 }
 
@@ -225,6 +225,7 @@
 }
 
 .descriptionSection h3 {
+    font-family: 'Roboto', sans-serif;
     font-size: 1.25rem;
     margin-bottom: 15px;
     color: #1A5F7A;
@@ -244,6 +245,7 @@
 }
 
 .price {
+    font-family: 'Roboto', sans-serif;
     font-size: 2.2rem;
     color: #1A5F7A;
     /* Sitenin ana rengi var(--primary-color) a yakın logodaki renk */
