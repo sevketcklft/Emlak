@@ -97,7 +97,7 @@ export default function ContactPage() {
                         <div>
                             <h4 style={{ marginBottom: '5px' }}>E-posta</h4>
                             <p style={{ color: '#666' }}>
-                                <a href="mailto:info@yasinemlak.com" style={{ color: 'inherit' }}>info@yasinemlak.com</a>
+                                <a href="mailto:yasinbozlar0@gmail.com" style={{ color: 'inherit' }}>yasinbozlar0@gmail.com</a>
                             </p>
                         </div>
                     </div>

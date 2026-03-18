@@ -5,7 +5,7 @@ export default function TeamPage() {
         title: "Kurucu & Kıdemli Gayrimenkul Danışmanı",
         image: "/crew.jpeg",
         phone: "+90 501 056 6767",
-        email: "info@yasinemlak.com",
+        email: "yasinbozlar0@gmail.com",
         bio: "Gayrimenkul sektöründe 15 yılı aşkın deneyimimle, müşterilerime en doğru yatırımı yapmaları konusunda rehberlik ediyorum. Sarıyer ve çevresindeki lüks konut piyasasında uzmanlaşmış bulunmaktayım. Amacım, her müşterimin ihtiyaçlarını tam olarak anlayıp, onlara özel ve kazançlı çözümler sunmaktır."
     };
 

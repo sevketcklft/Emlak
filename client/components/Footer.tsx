@@ -29,7 +29,7 @@ export default function Footer() {
                     <ul>
                         <li><i className="fa-solid fa-location-dot"></i> Zonguldak - Ereğli, Türkiye</li>
                         <li><i className="fa-solid fa-phone"></i> <a href="tel:+905010566767" style={{ color: 'inherit' }}>+90 501 056 6767</a></li>
-                        <li><i className="fa-solid fa-envelope"></i> bilgi@yasinemlak.com</li>
+                        <li><i className="fa-solid fa-envelope"></i> yasinbozlar0@gmail.com</li>
                     </ul>
                 </div>
             </div>
