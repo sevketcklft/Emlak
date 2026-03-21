@@ -1,7 +1,7 @@
 export default function TeamPage() {
     // Danışman Bilgileri
     const agent = {
-        name: "Yasin Emlak",
+        name: "Yasin Bozlar",
         title: "Kurucu & Yönetici",
         image: "/crew.jpeg",
         phone: "+90 501 056 6767",

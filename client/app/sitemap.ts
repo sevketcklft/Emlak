@@ -43,7 +43,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Dynamic listing pages — fetch all listings from backend
     let listingPages: MetadataRoute.Sitemap = [];
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings`, { cache: 'no-store' });
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
+        const res = await fetch(`${apiUrl}/listings`, { cache: 'no-store' });
         if (res.ok) {
             const listings = await res.json();
             listingPages = listings.map((listing: any) => ({

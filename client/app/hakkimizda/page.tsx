@@ -74,7 +74,7 @@ export default function KurumsalPage() {
                         Gayrimenkul sektörü, sadece bina alıp satmaktan ibaret değildir. Bizim için her bir işlem, yeni bir yaşamın veya kazançlı bir yatırımın başlangıcıdır.
                     </p>
                     <p style={{ marginBottom: '20px', color: '#555', lineHeight: '1.7' }}>
-                        Uzman kadromuz, bölgeye hakim portföy yöneticilerimiz ve şeffaf çalışma prensiplerimizle; satılık/kiralık konut, işyeri, arsa ve proje danışmanlığı konularında yanınızdayız.
+                        Uzman kadromuz ve şeffaf çalışma prensiplerimizle; satılık/kiralık konut, işyeri, arsa ve proje danışmanlığı konularında yanınızdayız.
                     </p>
                     <ul style={{ display: 'grid', gap: '15px', marginTop: '30px' }}>
                         {[

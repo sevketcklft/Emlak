@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ContactForm from './ContactForm';
+import Chatbot from '../../components/Chatbot';
 
 export const metadata: Metadata = {
     title: 'İletişim - Yasin Emlak',
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <main className="container" style={{ padding: '60px 20px' }}>
+        <>
+            <main className="container" style={{ padding: '60px 20px' }}>
             <div className="page-header" style={{ textAlign: 'center', marginBottom: '50px' }}>
                 <h1 className="section-title" style={{
                     fontSize: '2.5rem',
@@ -106,8 +108,8 @@ export default function ContactPage() {
                         <h4 style={{ marginBottom: '15px' }}>Bizi Takip Edin</h4>
                         <div style={{ display: 'flex', gap: '15px' }}>
                             {/* Sosyal medya ikonları (örnek) */}
-                            <a href="#" style={{ width: '40px', height: '40px', backgroundColor: '#3b5998', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-facebook-f"></i></a>
-                            <a href="#" style={{ width: '40px', height: '40px', backgroundColor: '#E1306C', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/yasin.bozlar.3/" style={{ width: '40px', height: '40px', backgroundColor: '#3b5998', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/yasin_bozlar?igsh=MXB5a21tbHdyZHA4" style={{ width: '40px', height: '40px', backgroundColor: '#E1306C', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -136,5 +138,7 @@ export default function ContactPage() {
                 ></iframe>
             </div>
         </main>
+        <Chatbot />
+    </>
     );
 }
