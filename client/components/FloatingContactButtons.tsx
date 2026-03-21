@@ -6,7 +6,6 @@ const FloatingContactButtons = () => {
         <div className={styles.container}>
             <a href="tel:+905010566767" className={`${styles.btn} ${styles.callBtn}`}>
                 <i className={`fa-solid fa-phone ${styles.icon}`}></i>
-                <span>Bizi Arayın</span>
             </a>
 
             <a
@@ -16,7 +15,6 @@ const FloatingContactButtons = () => {
                 className={`${styles.btn} ${styles.whatsappBtn}`}
             >
                 <i className={`fa-brands fa-whatsapp ${styles.icon}`}></i>
-                <span>Whatsapp</span>
             </a>
         </div>
     );

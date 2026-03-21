@@ -28,7 +28,7 @@ export default function Chatbot() {
 
     const handleSendMessage = async (e?: React.FormEvent) => {
         if (e) e.preventDefault();
-        
+
         const trimmedText = inputText.trim();
         if (!trimmedText) return;
 
@@ -96,24 +96,26 @@ export default function Chatbot() {
                         borderBottom: '1px solid rgba(0,0,0,0.05)'
                     }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <div style={{ 
-                                backgroundColor: 'rgba(255,255,255,0.2)', 
-                                padding: '8px', 
-                                borderRadius: '50%' 
+                            <div style={{
+                                width: '36px',
+                                height: '36px',
+                                borderRadius: '50%',
+                                overflow: 'hidden',
+                                flexShrink: 0,
+                                backgroundColor: 'transparent'
                             }}>
-                                <Bot size={20} />
+                                <img src="/ai_button.webp" alt="AI" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             </div>
                             <div>
                                 <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>Yasin Emlak Asistanı</h3>
-                                <p style={{ margin: 0, fontSize: '0.8rem', opacity: 0.8 }}>Yapay Zeka Destekli</p>
                             </div>
                         </div>
-                        <button 
+                        <button
                             onClick={() => setIsOpen(false)}
-                            style={{ 
-                                background: 'transparent', 
-                                border: 'none', 
-                                color: 'white', 
+                            style={{
+                                background: 'transparent',
+                                border: 'none',
+                                color: 'white',
                                 cursor: 'pointer',
                                 padding: '4px',
                                 display: 'flex',
@@ -156,7 +158,7 @@ export default function Chatbot() {
                                     whiteSpace: 'pre-wrap'
                                 }}>
                                     {/* Render text with basic markdown styling for bolding */}
-                                    {msg.content.split('**').map((part, i) => 
+                                    {msg.content.split('**').map((part, i) =>
                                         i % 2 === 1 ? <strong key={i}>{part}</strong> : part
                                     )}
                                 </div>
@@ -188,7 +190,7 @@ export default function Chatbot() {
                         borderTop: '1px solid #e2e8f0'
                     }}>
                         <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '10px' }}>
-                            <input 
+                            <input
                                 type="text"
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
@@ -207,7 +209,7 @@ export default function Chatbot() {
                                 onFocus={(e) => e.target.style.borderColor = 'var(--primary-color, #1a365d)'}
                                 onBlur={(e) => e.target.style.borderColor = '#cbd5e1'}
                             />
-                            <button 
+                            <button
                                 type="submit"
                                 disabled={!inputText.trim() || isLoading}
                                 style={{
@@ -236,18 +238,14 @@ export default function Chatbot() {
 
             {/* Float Button */}
             {!isOpen && (
-                <button 
+                <button
+                    className="chatbot-fab"
                     onClick={() => setIsOpen(true)}
                     style={{
-                        position: 'fixed',
-                        bottom: '25px',
-                        right: '25px',
-                        width: '60px',
-                        height: '60px',
-                        backgroundColor: 'var(--primary-color, #1a365d)',
-                        color: 'white',
-                        borderRadius: '50%',
+                        backgroundColor: 'transparent',
+                        padding: 0,
                         border: 'none',
+                        borderRadius: '50%',
                         boxShadow: '0 6px 20px rgba(0,0,0,0.2)',
                         cursor: 'pointer',
                         display: 'flex',
@@ -260,12 +258,45 @@ export default function Chatbot() {
                     onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
                     aria-label="Yapay Zeka Asistanını Aç"
                 >
-                    <MessageCircle size={28} />
+                    <img
+                        src="/ai_button.webp"
+                        alt="AI Chatbot"
+                        style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            borderRadius: '50%'
+                        }}
+                    />
                 </button>
             )}
 
-            {/* Global Keyframes for Spin/Fade */}
-            <style dangerouslySetInnerHTML={{__html: `
+            {/* Global Keyframes for Spin/Fade and FAB Responsive */}
+            <style dangerouslySetInnerHTML={{
+                __html: `
+                .chatbot-fab {
+                    position: fixed;
+                    bottom: 25px;
+                    right: 25px;
+                    width: 75px;
+                    height: 75px;
+                }
+                @media (max-width: 768px) {
+                    .chatbot-fab {
+                        width: 60px;
+                        height: 60px;
+                        bottom: 15px;
+                        right: 15px;
+                    }
+                }
+                @media (max-width: 480px) {
+                    .chatbot-fab {
+                        width: 55px;
+                        height: 55px;
+                        bottom: 15px;
+                        right: 15px;
+                    }
+                }
                 @keyframes spin {
                     from { transform: rotate(0deg); }
                     to { transform: rotate(360deg); }

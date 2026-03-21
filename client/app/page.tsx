@@ -39,16 +39,16 @@ export default function Home() {
           <CategorySection />
 
           <div style={{ paddingBottom: '0' }}>
-            <ListingSection title="AYIN FIRSATLARI" listings={deals.length > 0 ? (deals.length < 4 ? [...deals, ...deals] : deals) : []} linkTo="/ilanlar?cat=firsatlar" variant="white" />
-            <ListingSection title="YENİ İLANLAR" listings={newListings.length > 0 ? (newListings.length < 4 ? [...newListings, ...newListings] : newListings) : []} linkTo="/ilanlar" variant="light" />
+            <ListingSection title="AYIN FIRSATLARI" listings={deals} linkTo="/ilanlar?cat=firsatlar" variant="white" />
+            <ListingSection title="YENİ İLANLAR" listings={newListings} linkTo="/ilanlar" variant="light" />
             {residential.length > 0 && (
-              <ListingSection title="KONUT İLANLARI" listings={residential.length < 4 ? [...residential, ...residential] : residential} linkTo="/ilanlar?cat=konut" variant="white" />
+              <ListingSection title="KONUT İLANLARI" listings={residential} linkTo="/ilanlar?cat=konut" variant="white" />
             )}
             {commercial.length > 0 && (
-              <ListingSection title="İŞYERİ İLANLARI" listings={commercial.length < 4 ? [...commercial, ...commercial] : commercial} linkTo="/ilanlar?cat=isyeri" variant="light" />
+              <ListingSection title="İŞYERİ İLANLARI" listings={commercial} linkTo="/ilanlar?cat=isyeri" variant="light" />
             )}
             {land.length > 0 && (
-              <ListingSection title="ARSA İLANLARI" listings={land.length < 4 ? [...land, ...land] : land} linkTo="/ilanlar?cat=arsa" variant="white" />
+              <ListingSection title="ARSA İLANLARI" listings={land} linkTo="/ilanlar?cat=arsa" variant="white" />
             )}
           </div>
         </main>

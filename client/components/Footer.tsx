@@ -6,12 +6,11 @@ export default function Footer() {
             <div className="container footer-content">
                 <div className="footer-col">
                     <h3>Yasin Emlak</h3>
-                    <p>Hayalinizdeki eve ulaşmanız için profesyonel çözümler sunuyoruz. Güven ve kalitenin adresi.</p>
+                    <p>Dert sahibi değil mülk sahibi olun.</p>
                     <div className="social-links">
-                        <Link href="#"><i className="fa-brands fa-facebook"></i></Link>
-                        <Link href="#"><i className="fa-brands fa-instagram"></i></Link>
-                        <Link href="#"><i className="fa-brands fa-twitter"></i></Link>
-                        <Link href="#"><i className="fa-brands fa-linkedin"></i></Link>
+                        <Link href="https://www.facebook.com/yasin.bozlar.3/"><i className="fa-brands fa-facebook"></i></Link>
+                        <Link href="https://www.instagram.com/yasin_bozlar?igsh=MXB5a21tbHdyZHA4"><i className="fa-brands fa-instagram"></i></Link>
+                        <Link href="https://www.linkedin.com/in/yasin-bozlar-235121170/"><i className="fa-brands fa-linkedin"></i></Link>
                     </div>
                 </div>
                 <div className="footer-col">

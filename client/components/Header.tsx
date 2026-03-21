@@ -52,7 +52,7 @@ export default function Header() {
             <div className="container header-container">
                 <div className="logo">
                     <Link href="/">
-                        <img className='header-logo' src="/logo.webp" alt="Yasin Emlak" style={{ cursor: 'pointer' }} />
+                        <img className='header-logo' src="/splash_logo.webp" alt="Yasin Emlak" style={{ cursor: 'pointer' }} />
                     </Link>
                 </div>
 
