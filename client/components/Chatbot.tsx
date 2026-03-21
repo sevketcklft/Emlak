@@ -87,7 +87,7 @@ export default function Chatbot() {
                 }}>
                     {/* Header */}
                     <div style={{
-                        backgroundColor: 'var(--primary-color, #1a365d)',
+                        backgroundColor: '#1b2e4f',
                         color: 'white',
                         padding: '16px',
                         display: 'flex',

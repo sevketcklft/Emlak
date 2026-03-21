@@ -28,16 +28,7 @@ export default function SplashScreen({ finishLoading }: SplashScreenProps) {
 
   return (
     <div className={`splash-container ${isExiting ? "exit-animation" : ""}`}>
-      <div className="splash-bg">
-        <Image
-          src="/splash-background.webp"
-          alt="Background"
-          fill
-          style={{ objectFit: 'cover' }}
-          priority
-        />
-        <div className="splash-overlay"></div>
-      </div>
+      <div className="splash-bg"></div>
 
       <div className="logo-wrapper">
         <Image

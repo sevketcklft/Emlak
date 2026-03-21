@@ -78,12 +78,12 @@ ul {
 }
 
 .btn-primary {
-  background-color: var(--primary-color);
+  background-color: #1b2e4f;
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-dark);
+  background-color: #111f36;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -805,17 +805,8 @@ ul {
   width: 100%;
   height: 100%;
   z-index: -1;
-  /* Logonun arkasında kalması için */
-}
-
-.splash-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  /* Arka plan resmini biraz karartır ki logo parlasın */
+  /* Logonun arkasında kalmasını sağlar */
+  background: linear-gradient(135deg, #1A5F7A 0%, #1e4566 50%, #1b2e4f 100%);
 }
 
 .logo-wrapper {

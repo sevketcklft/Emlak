@@ -199,7 +199,7 @@ export default function FilterSidebar() {
                                 borderRadius: '4px',
                                 fontSize: '0.85rem',
                                 cursor: 'pointer',
-                                backgroundColor: selectedRooms.includes(room) ? 'var(--primary-color)' : 'transparent',
+                                backgroundColor: selectedRooms.includes(room) ? '#1b2e4f' : 'transparent',
                                 color: selectedRooms.includes(room) ? 'white' : 'inherit'
                             }}>
                                 <input
