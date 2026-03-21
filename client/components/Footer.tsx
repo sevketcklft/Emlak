@@ -33,7 +33,7 @@ export default function Footer() {
                 </div>
             </div>
             <div className="footer-bottom">
-                <p>&copy; 2024 Yasin Emlak. Tüm hakları saklıdır.</p>
+                <p>&copy; 2026 Yasin Emlak. Tüm hakları saklıdır.</p>
             </div>
         </footer>
     );
