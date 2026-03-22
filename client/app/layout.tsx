@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import Chatbot from "@/components/Chatbot";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

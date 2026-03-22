@@ -3,7 +3,7 @@ import { MetadataRoute } from 'next';
 // Next.js'e bu sayfanın statik oluşturulamayacağını, her istekte veritabanından güncel ilanları çekeceğini belirtiyoruz.
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Static pages
