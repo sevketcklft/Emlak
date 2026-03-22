@@ -7,10 +7,10 @@ export class CloudinaryService {
     uploadFile(file: Express.Multer.File): Promise<UploadApiResponse | UploadApiErrorResponse> {
         return new Promise((resolve, reject) => {
             const uploadStream = cloudinary.uploader.upload_stream(
-                { 
+                {
                     folder: 'yasin_emlak',
                     transformation: [
-                        { overlay: "splash_logo_fvxodq", gravity: "center", angle: -45, opacity: 40, width: "1.2", flags: "relative" }
+                        { overlay: "splash_logo_fvxodq", gravity: "center", angle: -45, opacity: 30, width: "1.2", flags: "relative" }
                     ]
                 },
                 (error, result) => {
