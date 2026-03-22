@@ -173,6 +173,18 @@ export default function EditListing() {
                 'Emlak Tipi': `${type} ${category}`,
             };
 
+            const toTitleCaseTr = (text: string) => {
+                if (!text) return '';
+                return text.split(' ').map(word => {
+                    if (!word) return '';
+                    return word.charAt(0).toLocaleUpperCase('tr-TR') + word.slice(1).toLocaleLowerCase('tr-TR');
+                }).join(' ');
+            };
+
+            const fCity = toTitleCaseTr(city);
+            const fDistrict = toTitleCaseTr(district);
+            const fNeighborhood = toTitleCaseTr(neighborhood);
+
             // 2. İlanı Güncelle
             const listingData = {
                 title,
@@ -181,8 +193,8 @@ export default function EditListing() {
                 type,
                 rooms,
                 area,
-                location: `${neighborhood}, ${district}, ${city}`,
-                locationDetails: { city, district, neighborhood },
+                location: `${fNeighborhood}, ${fDistrict}, ${fCity}`,
+                locationDetails: { city: fCity, district: fDistrict, neighborhood: fNeighborhood },
                 description,
                 isDeal,
                 image: finalImageUrls.length > 0 ? finalImageUrls[0] : `${API_URL}/uploads/placeholder.jpg`,
@@ -255,11 +267,24 @@ export default function EditListing() {
                     <div className="responsive-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '20px', marginBottom: '20px' }}>
                         <div>
                             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>İl</label>
-                            <input required value={city} onChange={e => setCity(e.target.value)} type="text" style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '5px' }} />
+                            <input required list="city-options" value={city} onChange={e => setCity(e.target.value)} type="text" placeholder="Örn: Zonguldak" style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '5px' }} />
+                            <datalist id="city-options">
+                                <option value="Zonguldak" />
+                                <option value="Düzce" />
+                                <option value="İstanbul" />
+                                <option value="Ankara" />
+                            </datalist>
                         </div>
                         <div>
                             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>İlçe</label>
-                            <input required value={district} onChange={e => setDistrict(e.target.value)} type="text" style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '5px' }} />
+                            <input required list="district-options" value={district} onChange={e => setDistrict(e.target.value)} type="text" placeholder="Örn: Kdz Ereğli" style={{ width: '100%', padding: '10px', border: '1px solid #ddd', borderRadius: '5px' }} />
+                            <datalist id="district-options">
+                                <option value="Kdz Ereğli" />
+                                <option value="Alaplı" />
+                                <option value="Kozlu" />
+                                <option value="Kilimli" />
+                                <option value="Merkez" />
+                            </datalist>
                         </div>
                         <div>
                             <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>Mahalle</label>

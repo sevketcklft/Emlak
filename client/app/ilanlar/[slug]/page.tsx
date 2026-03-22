@@ -28,7 +28,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const loc = listing.locationDetails || {};
     const locationStr = [loc.neighborhood, loc.district, loc.city].filter(Boolean).join(', ');
-    const title = `${listing.title} | ${listing.price} ${listing.currency} | Yasin Emlak`;
+    
+    const titleUpper = (listing.title || '').toLocaleUpperCase('tr-TR');
+    const prefixParts = [];
+
+    // Başlıkta halihazırda il geçmiyorsa ekle
+    if (loc.city && !titleUpper.includes(loc.city.toLocaleUpperCase('tr-TR'))) {
+        prefixParts.push(loc.city);
+    }
+    // Başlıkta halihazırda ilçe geçmiyorsa ekle
+    if (loc.district && !titleUpper.includes(loc.district.toLocaleUpperCase('tr-TR'))) {
+        prefixParts.push(loc.district);
+    }
+    // Başlıkta halihazırda mahalle geçmiyorsa ekle
+    if (loc.neighborhood && !titleUpper.includes(loc.neighborhood.toLocaleUpperCase('tr-TR'))) {
+        prefixParts.push(loc.neighborhood);
+    }
+
+    const seoLocationPrefix = prefixParts.filter(Boolean).join(' ');
+    const combinedTitle = `${seoLocationPrefix ? seoLocationPrefix + ' ' : ''}${listing.title}`.toLocaleUpperCase('tr-TR').trim();
+
+    const title = `${combinedTitle} | Yasin Emlak`;
     const description =
         listing.description
             ? listing.description.slice(0, 155) + (listing.description.length > 155 ? '...' : '')
