@@ -303,7 +303,6 @@ export class ListingService {
             for (const imageUrl of allImages) {
                 if (imageUrl && imageUrl.includes('/uploads/')) {
                     try {
-                        // "http://localhost:3001/uploads/1741544287413-585800040.jpg" formatını parse ediyoruz
                         const urlObj = new URL(imageUrl);
                         const fileName = path.basename(urlObj.pathname);
                         if (fileName && fileName !== 'placeholder.jpg') {
@@ -314,6 +313,20 @@ export class ListingService {
                         }
                     } catch (err) {
                         console.error(`Resim silinirken hata oluştu (${imageUrl}):`, err);
+                    }
+                } else if (imageUrl && imageUrl.includes('res.cloudinary.com')) {
+                    try {
+                        const parts = imageUrl.split('/');
+                        const uploadIndex = parts.indexOf('upload');
+                        if (uploadIndex !== -1 && parts.length > uploadIndex + 2) {
+                            // "v12345/yasin_emlak/file.jpg" -> "yasin_emlak/file.jpg" -> "yasin_emlak/file"
+                            const publicIdPath = parts.slice(uploadIndex + 2).join('/');
+                            const publicId = publicIdPath.substring(0, publicIdPath.lastIndexOf('.')) || publicIdPath;
+                            const cloudinaryObj = require('cloudinary').v2;
+                            await cloudinaryObj.uploader.destroy(publicId);
+                        }
+                    } catch (err) {
+                        console.error(`Cloudinary resim silinirken hata oluştu (${imageUrl}):`, err);
                     }
                 }
             }
@@ -342,18 +355,33 @@ export class ListingService {
 
             // Iterate and delete those that are not present in newImages
             for (const imageUrl of oldImages) {
-                if (!newImages.has(imageUrl) && imageUrl && imageUrl.includes('/uploads/')) {
-                    try {
-                        const urlObj = new URL(imageUrl);
-                        const fileName = path.basename(urlObj.pathname);
-                        if (fileName && fileName !== 'placeholder.jpg') {
-                            const filePath = path.join(process.cwd(), 'uploads', fileName);
-                            if (fs.existsSync(filePath)) {
-                                fs.unlinkSync(filePath);
+                if (!newImages.has(imageUrl)) {
+                    if (imageUrl && imageUrl.includes('/uploads/')) {
+                        try {
+                            const urlObj = new URL(imageUrl);
+                            const fileName = path.basename(urlObj.pathname);
+                            if (fileName && fileName !== 'placeholder.jpg') {
+                                const filePath = path.join(process.cwd(), 'uploads', fileName);
+                                if (fs.existsSync(filePath)) {
+                                    fs.unlinkSync(filePath);
+                                }
                             }
+                        } catch (err) {
+                            console.error(`Resim silinirken hata oluştu (${imageUrl}):`, err);
                         }
-                    } catch (err) {
-                        console.error(`Resim silinirken hata oluştu (${imageUrl}):`, err);
+                    } else if (imageUrl && imageUrl.includes('res.cloudinary.com')) {
+                        try {
+                            const parts = imageUrl.split('/');
+                            const uploadIndex = parts.indexOf('upload');
+                            if (uploadIndex !== -1 && parts.length > uploadIndex + 2) {
+                                const publicIdPath = parts.slice(uploadIndex + 2).join('/');
+                                const publicId = publicIdPath.substring(0, publicIdPath.lastIndexOf('.')) || publicIdPath;
+                                const cloudinaryObj = require('cloudinary').v2;
+                                await cloudinaryObj.uploader.destroy(publicId);
+                            }
+                        } catch (err) {
+                            console.error(`Cloudinary resim silinirken hata oluştu (${imageUrl}):`, err);
+                        }
                     }
                 }
             }
