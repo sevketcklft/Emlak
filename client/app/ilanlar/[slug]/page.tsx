@@ -5,7 +5,7 @@ import { RotateCcw } from 'lucide-react';
 import styles from './Detail.module.css';
 import ImageGallery, { ListingActions } from './ImageGallery';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
 
 async function getListing(slug: string) {
     try {
