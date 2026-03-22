@@ -267,10 +267,10 @@ export class ListingService {
 
             // Fiyat Aralığı
             if (query.min) {
-                qb.andWhere(`CAST(REPLACE(listing.price, '.', '') AS INTEGER) >= :min`, { min: parseInt(query.min, 10) });
+                qb.andWhere(`CAST(NULLIF(REGEXP_REPLACE(listing.price, '[^0-9]', '', 'g'), '') AS BIGINT) >= :min`, { min: parseInt(query.min, 10) });
             }
             if (query.max) {
-                qb.andWhere(`CAST(REPLACE(listing.price, '.', '') AS INTEGER) <= :max`, { max: parseInt(query.max, 10) });
+                qb.andWhere(`CAST(NULLIF(REGEXP_REPLACE(listing.price, '[^0-9]', '', 'g'), '') AS BIGINT) <= :max`, { max: parseInt(query.max, 10) });
             }
         }
 
