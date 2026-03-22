@@ -36,6 +36,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const canonicalUrl = `${BASE_URL}/ilanlar/${slug}`;
 
+    // Kapak fotoğrafı belirleme (Ana görsel boşsa veya kaldırılmışsa listeden ilk fotoğrafı al)
+    const coverUrl = listing.image || (listing.images && listing.images.length > 0 ? listing.images[0] : null);
+    
+    // WhatsApp ve Instagram önizlemeleri için Cloudinary görselini 1200x630 (OG standart) boyutuna ve JPG formatına çevir
+    const secureCoverUrl = coverUrl && coverUrl.includes('cloudinary.com') 
+        ? coverUrl.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_jpg/') 
+        : coverUrl;
+
+    const opengraphImages = secureCoverUrl ? [{ url: secureCoverUrl, width: 1200, height: 630, alt: listing.title }] : [];
+
     return {
         title,
         description,
@@ -45,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             description,
             url: canonicalUrl,
             siteName: 'Yasin Emlak',
-            images: listing.image ? [{ url: listing.image, alt: listing.title }] : [],
+            images: opengraphImages,
             locale: 'tr_TR',
             type: 'website',
         },
@@ -53,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             card: 'summary_large_image',
             title,
             description,
-            images: listing.image ? [listing.image] : [],
+            images: secureCoverUrl ? [secureCoverUrl] : [],
         },
         keywords: [
             listing.type,
