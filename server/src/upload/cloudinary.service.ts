@@ -12,7 +12,7 @@ export class CloudinaryService {
                     transformation: [
                         { overlay: "splash_logo_fvxodq" },
                         { angle: -45, opacity: 30, width: "0.9", flags: "relative" },
-                        { flags: "layer_apply,no_overflow", gravity: "center" }
+                        { flags: "layer_apply.no_overflow", gravity: "center" }
                     ]
                 },
                 (error, result) => {
