@@ -69,6 +69,30 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       </head>
       <body>
+        {/* WebSite Structured Data — Google'a site adının "Yasin Emlak" olduğunu söyler */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "Yasin Emlak",
+              "alternateName": "Yasin Emlak - Satılık ve Kiralık Emlak İlanları",
+              "url": "https://www.yasinemlaak.com",
+              "description": "Yasin Emlak ile satılık ve kiralık konut, işyeri, arsa, villa ve daire ilanlarını keşfedin.",
+              "inLanguage": "tr-TR",
+              "publisher": {
+                "@type": "Organization",
+                "name": "Yasin Emlak",
+                "url": "https://www.yasinemlaak.com",
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": "https://www.yasinemlaak.com/icon.ico"
+                }
+              }
+            })
+          }}
+        />
         <Header />
         {children}
         <Footer />
