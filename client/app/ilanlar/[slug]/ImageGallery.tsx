@@ -13,25 +13,39 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isFullscreen, setIsFullscreen] = useState(false);
 
-    // Performans için resimleri dinamik boyutlandır ve WebP'ye çevir
+    // Tek güvenli nokta: versiyondan (v1234567) hemen önce transform ekle
+    // Böylece watermark katmanlarını atlayıp doğru yere ekliyoruz
     const getOptimizedUrl = (url: string, type: 'thumb' | 'main' | 'full') => {
         if (!url || !url.includes('res.cloudinary.com')) return url;
-        
         let transform = '';
         if (type === 'thumb') transform = 'c_fill,w_150,h_100,q_auto:eco,f_webp';
-        else if (type === 'main') transform = 'c_limit,w_1000,q_auto:good,f_webp';
+        else if (type === 'main') transform = 'c_limit,w_900,q_auto:good,f_webp';
         else transform = 'q_auto:best,f_webp';
-        
-        return url.replace('/upload/', `/upload/${transform}/`);
+        // /v123456/ öncesine transform ekle — watermark transformları geçtikten sonraki nokta
+        return url.replace(/(\/v\d+\/)/, `/${transform}$1`);
+    };
+
+    // Fotoğraf geçişlerinde donmayı engellemek için komşu fotoğrafları önceden arka planda indir
+    const preloadAdjacent = (idx: number) => {
+        const nextIdx = (idx + 1) % images.length;
+        const prevIdx = (idx - 1 + images.length) % images.length;
+        [nextIdx, prevIdx].forEach(i => {
+            const img = new Image();
+            img.src = getOptimizedUrl(images[i], 'main');
+        });
     };
 
     const nextImage = (e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        setActiveIndex((prev) => (prev + 1) % images.length);
+        const next = (activeIndex + 1) % images.length;
+        setActiveIndex(next);
+        preloadAdjacent(next);
     };
     const prevImage = (e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
-        setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+        const prev = (activeIndex - 1 + images.length) % images.length;
+        setActiveIndex(prev);
+        preloadAdjacent(prev);
     };
 
     // Prevent body scroll when modal is open
@@ -76,7 +90,7 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
                     <div
                         key={idx}
                         className={`${styles.thumbnailWrapper} ${idx === activeIndex ? styles.activeThumbnail : ''}`}
-                        onClick={() => setActiveIndex(idx)}
+                        onClick={() => { setActiveIndex(idx); preloadAdjacent(idx); }}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img 
