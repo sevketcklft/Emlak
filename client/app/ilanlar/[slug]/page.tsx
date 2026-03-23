@@ -59,12 +59,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // Kapak fotoğrafı belirleme (Ana görsel boşsa veya kaldırılmışsa listeden ilk fotoğrafı al)
     const coverUrl = listing.image || (listing.images && listing.images.length > 0 ? listing.images[0] : null);
     
-    // WhatsApp ve Instagram önizlemeleri için Cloudinary görselini 1200x630 (OG standart) boyutuna ve JPG formatına çevir
+    // WhatsApp ve Instagram önizleme Timeout'unu önlemek için görseli anında işlenecek (hızlı) boyuta küçült ve sıkıştır (w_600, q_auto:eco)
     const secureCoverUrl = coverUrl && coverUrl.includes('cloudinary.com') 
-        ? coverUrl.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_jpg/') 
+        ? coverUrl.replace('/upload/', '/upload/c_scale,w_600,q_auto:eco,f_jpg/') 
         : coverUrl;
 
-    const opengraphImages = secureCoverUrl ? [{ url: secureCoverUrl, width: 1200, height: 630, alt: listing.title }] : [];
+    const opengraphImages = secureCoverUrl ? [{ url: secureCoverUrl, width: 600, height: 400, alt: listing.title }] : [];
 
     return {
         title,

@@ -13,6 +13,18 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isFullscreen, setIsFullscreen] = useState(false);
 
+    // Performans için resimleri dinamik boyutlandır ve WebP'ye çevir
+    const getOptimizedUrl = (url: string, type: 'thumb' | 'main' | 'full') => {
+        if (!url || !url.includes('res.cloudinary.com')) return url;
+        
+        let transform = '';
+        if (type === 'thumb') transform = 'c_fill,w_150,h_100,q_auto:eco,f_webp';
+        else if (type === 'main') transform = 'c_limit,w_1000,q_auto:good,f_webp';
+        else transform = 'q_auto:best,f_webp';
+        
+        return url.replace('/upload/', `/upload/${transform}/`);
+    };
+
     const nextImage = (e?: React.MouseEvent) => {
         if (e) e.stopPropagation();
         setActiveIndex((prev) => (prev + 1) % images.length);
@@ -37,9 +49,10 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
             <div className={styles.mainImageContainer} onClick={() => setIsFullscreen(true)} style={{ cursor: 'pointer' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    src={images[activeIndex]}
+                    src={getOptimizedUrl(images[activeIndex], 'main')}
                     alt={`${title} - Fotoğraf ${activeIndex + 1}`}
                     className={styles.mainImage}
+                    loading="eager"
                 />
                 {images.length > 1 && (
                     <>
@@ -66,7 +79,12 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
                         onClick={() => setActiveIndex(idx)}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={img} alt={`${title} - Küçük Fotoğraf ${idx + 1}`} className={styles.thumbnail} />
+                        <img 
+                            src={getOptimizedUrl(img, 'thumb')} 
+                            alt={`${title} - Küçük Fotoğraf ${idx + 1}`} 
+                            className={styles.thumbnail} 
+                            loading="lazy" 
+                        />
                     </div>
                 ))}
             </div>
@@ -90,9 +108,10 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
                     <div className={styles.fullscreenContent} onClick={(e) => e.stopPropagation()}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                            src={images[activeIndex]}
+                            src={getOptimizedUrl(images[activeIndex], 'full')}
                             alt={`${title} - Tam Ekran ${activeIndex + 1}`}
                             className={styles.fullscreenImage}
+                            loading="lazy"
                         />
 
                         {images.length > 1 && (

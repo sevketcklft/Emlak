@@ -10,7 +10,9 @@ export class CloudinaryService {
                 {
                     folder: 'yasin_emlak',
                     transformation: [
-                        { overlay: "splash_logo_fvxodq", gravity: "center", angle: -45, opacity: 30, width: "1.2", flags: "relative" }
+                        { overlay: "splash_logo_fvxodq" },
+                        { angle: -45, opacity: 30, width: "1.0", flags: "relative" },
+                        { flags: "layer_apply", gravity: "center" }
                     ]
                 },
                 (error, result) => {
