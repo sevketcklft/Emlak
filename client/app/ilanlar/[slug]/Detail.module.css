@@ -48,6 +48,15 @@
     align-items: flex-start;
 }
 
+/* Sol sütun: Galeri + Açıklama */
+.leftColumn {
+    flex: 6;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 /* Sol Galeri Bölümü */
 .gallerySection {
     flex: 6;

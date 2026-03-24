@@ -164,8 +164,18 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
             </header>
 
             <div className={styles.contentLayout}>
-                {/* Sol: Görsel Galerisi (Client Bileşeni) */}
-                <ImageGallery images={images} title={listing.title} />
+                {/* Sol sütun: Görsel Galerisi + Açıklama */}
+                <div className={styles.leftColumn}>
+                    <ImageGallery images={images} title={listing.title} />
+
+                    {/* Açıklama — galeri altında, sol sütunda */}
+                    {listing.description && (
+                        <section className={styles.descriptionSection}>
+                            <h3>İlan Açıklaması</h3>
+                            <p>{listing.description}</p>
+                        </section>
+                    )}
+                </div>
 
                 {/* Sağ: Detaylar — tamamen Server-Rendered, Google tarayabilir */}
                 <div className={styles.detailsSection}>
@@ -201,13 +211,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                         </div>
                     )}
 
-                    {/* Açıklama — burada geçen konum kelimeleri SEO'ya katkı sağlar */}
-                    {listing.description && (
-                        <section className={styles.descriptionSection} style={{ marginTop: '20px' }}>
-                            <h3>İlan Açıklaması</h3>
-                            <p>{listing.description}</p>
-                        </section>
-                    )}
+
                 </div>
             </div>
 
