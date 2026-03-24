@@ -1,51 +1,52 @@
-# Emlak Platformu / Demo Versiyon
+# Real Estate Platform / Demo Edition
 
-Selamlar! 👋 Bu repo, baştan sona kendi geliştirdiğim tam kapsamlı (full-stack) bir emlak platformunun açık kaynaklı demo versiyonudur.
+This repository is a full-stack demo version of a comprehensive real estate platform I developed from scratch.
 
-Normalde bu proje gerçek bir işletme için canlıda çalışıyor. Ancak kod yapısını, tasarım kararlarını ve mimariyi Github'da sergilemek istediğim için projeyi özel verilerden (müşteri datası, ortam değişkenleri, admin paneli vs.) arındırdım ve bu "Demo" halini oluşturdum. 
+While the original version of this project is currently live for a real business, I have specifically prepared this "Demo" edition for my GitHub portfolio. This version has been fully sanitized to remove sensitive data (customer information, environment variables, admin panels, etc.) while preserving the core architecture and design logic.
 
-Yani projeyi indirip çalıştırdığınızda herhangi bir veritabanı kurmanıza gerek kalmayacak, tamamen sahte (mock) verilerle ayağa kalkıp çalışacak.
+**Note:** You don't need to set up a database to run this project; it is designed to work out-of-the-box using mock API data.
 
-## Neler Kullandım?
+## Tech Stack
 
-**Frontend (Arayüz):**
-- Next.js 14/15 (App Router kullanıldı)
-- Arayüzü tamamen Tailwind gibi bir kütüphaneye bağlı kalmadan, esnek olması için Vanilla CSS ve CSS Modules ile kodladım.
-- Bolca dinamik filtreleme, temiz bir SEO yapısı ve gerçekten göze hoş gelen modern bir tasarım (Gradients, hover efektleri vb.) var.
+**Frontend (Client):**
+- **Framework:** Next.js (App Router)
+- **Styling:** Vanilla CSS & CSS Modules. I opted for this approach to ensure maximum flexibility and full control over every pixel.
+- **Features:** Dynamic listing filters, fully responsive design, SEO optimization, and premium aesthetics (Gradients, micro-animations, hover effects).
 
-**Backend (Sunucu):**
-- NestJS kullandım. Controller-Service yapısıyla temiz bir mimari oturtmaya çalıştım.
-- Önceki versiyonda PostgreSQL (TypeORM) bağlıydı ama dediğim gibi bu repoda veritabanı olayını devreden çıkardım. İçerideki ilanlar şimdilik statik bir JSON dizisinden geliyor.
+**Backend (Server):**
+- **Framework:** NestJS. Implemented with a clean Controller-Service architecture.
+- **Data Source:** Mock JSON Array. The original PostgreSQL (TypeORM) integration has been replaced with static data for easier demonstration.
 
-## Nasıl Çalıştırılır?
+## Getting Started
 
-Projeyi denemek isterseniz adımlar çok basit:
+To try the project locally, just follow these simple steps:
 
-1. Önce projeyi klonlayın ve klasöre girin:
+1. Clone the repository and navigate to the folder:
 ```bash
-git clone https://github.com/kullanici_adiniz/Emlak.git
+git clone https://github.com/sevketcklft/Emlak.git
 cd Emlak
 ```
 
-2. Backend'i ayağa kaldırın:
+2. Start the Backend:
 ```bash
 cd server
 npm install
 npm run start:dev
 ```
-*(Sunucu 3001 portunda çalışmaya başlayacak.)*
+*(The server will run at `http://localhost:3001`.)*
 
-3. Yeni bir terminal açın ve Frontend'i başlatın:
+3. Open a new terminal and start the Frontend:
 ```bash
 cd client
 npm install
 npm run dev
 ```
-*(Artık `http://localhost:3000` adresinden siteye girebilirsiniz.)*
+*(The UI will be available at `http://localhost:3000`.)*
 
-## Notlar & Eksikler
+## Privacy & Security Notes
 
-- **Admin Paneli Yok:** Güvenlik gereği canlı projedeki giriş (Auth) ve yetkilendirme kodlarını, resim yükleme (Cloudinary) olaylarını vs. sildim veya sahteledim.
-- **Güvenlik:** Proje içindeki tüm `.env` dosyaları temizlendi. İhtiyaç duyarsanız `.env.example` dosyalarına bakıp kendi değişkenlerinizi ekleyebilirsiniz.
+- **Anonymized Data:** All personal identifiers (names, phone numbers, specific locations) have been replaced with generic "John Doe" style placeholders.
+- **No Admin Panel:** For security reasons, the live admin dashboard, authentication logic, and real Cloudinary image upload workflows have been removed or mocked in this version.
+- **Environment Variables:** All `.env` files have been cleared. Refer to `.env.example` files if you wish to add your own variables.
 
-Kodları incelerken, geliştirirken çok keyif aldığım detaylar görebilirsiniz. Sorunuz olursa veya projeye katkı sunmak isterseniz çekinmeden ulaşabilirsiniz! ✌️
+Building this project was a great journey into modern web architecture and UX design. If you have any questions or would like to contribute, feel free to reach out! ✌️
