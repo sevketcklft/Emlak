@@ -6,8 +6,8 @@ import styles from './Detail.module.css';
 import ImageGallery, { ListingActions } from './ImageGallery';
 import RelatedListings from './RelatedListings';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.emlak-demo.com';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.emlak-demo.vercel.app';
 
 async function getListing(slug: string) {
     try {
@@ -19,7 +19,7 @@ async function getListing(slug: string) {
     }
 }
 
-// ─── Dinamik metadata üretimi ───────────────────────────
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const listing = await getListing(slug);
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const seoLocationPrefix = prefixParts.filter(Boolean).join(' ');
     const combinedTitle = `${seoLocationPrefix ? seoLocationPrefix + ' ' : ''}${listing.title}`.toLocaleUpperCase('tr-TR').trim();
 
-    // Layout'taki template '%s | Yasin Emlak' ekleyeceği için burada sadece başlığı döndürüyoruz
+    
     const title = combinedTitle;
     const description =
         listing.description
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title,
             description,
             url: canonicalUrl,
-            siteName: 'Yasin Emlak',
+            siteName: 'Emlak',
             images: opengraphImages,
             locale: 'tr_TR',
             type: 'website',
@@ -91,20 +91,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             loc.neighborhood,
             'emlak',
             'ilan',
-            'Yasin Emlak',
+            'Emlak',
             ...(listing.rooms ? [listing.rooms + ' daire'] : []),
         ].filter(Boolean).join(', '),
     };
 }
 
-// ─── Sayfa bileşeni (Server Side) ──────────────────────
+
 export default async function ListingDetail({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const listing = await getListing(slug);
 
     if (!listing) notFound();
 
-    // View count artır (fire-and-forget)
+    
     fetch(`${API_URL}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
 
     const images = listing.images && listing.images.length > 0 ? listing.images : [listing.image];
@@ -112,7 +112,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
     const loc = listing.locationDetails || { city: listing.location, district: '', neighborhood: '' };
     const locationStr = [loc.neighborhood, loc.district, loc.city].filter(Boolean).join(', ');
 
-    // ─── JSON-LD Yapısal Veri ──────────────────────────────
+    
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'RealEstateListing',
@@ -141,13 +141,13 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
 
     return (
         <main className={`container ${styles.pageWrapper}`}>
-            {/* JSON-LD — Google'ın arama sonuçlarında zengin içerik göstermesi için */}
+            {}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            {/* Breadcrumb — hem kullanıcı hem de arama motoru için */}
+            {}
             <nav aria-label="Konum" style={{ marginBottom: '15px', fontSize: '14px', color: '#718096' }}>
                 <Link href="/" style={{ color: '#4fd1c5', textDecoration: 'none' }}>Anasayfa</Link>
                 <span style={{ margin: '0 8px' }}>/</span>
@@ -157,18 +157,18 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                 {loc.neighborhood && <><span style={{ margin: '0 8px' }}>/</span><span>{loc.neighborhood}</span></>}
             </nav>
 
-            {/* Başlık — Google için en önemli alan */}
+            {}
             <header className={styles.header}>
                 <h1 className={styles.title}>{listing.title}</h1>
                 <ListingActions />
             </header>
 
             <div className={styles.contentLayout}>
-                {/* Sol sütun: Görsel Galerisi + Açıklama */}
+                {}
                 <div className={styles.leftColumn}>
                     <ImageGallery images={images} title={listing.title} />
 
-                    {/* Açıklama — galeri altında, sol sütunda */}
+                    {}
                     {listing.description && (
                         <section className={styles.descriptionSection}>
                             <h3>İlan Açıklaması</h3>
@@ -177,7 +177,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                     )}
                 </div>
 
-                {/* Sağ: Detaylar — tamamen Server-Rendered, Google tarayabilir */}
+                {}
                 <div className={styles.detailsSection}>
                     <div className={styles.priceContainer}>
                         <h2 className={styles.price}>
@@ -186,14 +186,14 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                         </h2>
                     </div>
 
-                    {/* Lokasyon breadcrumb */}
+                    {}
                     <address className={styles.breadcrumb} style={{ fontStyle: 'normal' }}>
                         {loc.city && <span>{loc.city}</span>}
                         {loc.district && <><span className={styles.separator}>/</span><span>{loc.district}</span></>}
                         {loc.neighborhood && <><span className={styles.separator}>/</span><span>{loc.neighborhood}</span></>}
                     </address>
 
-                    {/* Detay tablosu — Google bu tablodaki oda sayısı, m² vb. bilgileri tarar */}
+                    {}
                     {Object.keys(details).length > 0 && (
                         <div className={styles.tableContainer}>
                             <table className={styles.detailsTable}>
@@ -215,7 +215,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                 </div>
             </div>
 
-            {/* Bölgedeki Diğer İlanlar */}
+            {}
             {loc.district && (
                 <RelatedListings district={loc.district} currentSlug={slug} />
             )}

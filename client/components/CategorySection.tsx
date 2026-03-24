@@ -8,8 +8,9 @@ export default function CategorySection() {
   const [stats, setStats] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings/stats`)
-      .then(res => res.json())
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+    fetch(`${apiUrl}/listings/stats`)
+      .then(res => res.ok ? res.json() : {})
       .then(data => setStats(data))
       .catch(console.error);
   }, []);

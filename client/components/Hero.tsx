@@ -18,12 +18,10 @@ export default function Hero() {
         'Turistik Tesis': 'turistik-tesis'
     };
 
-    // Form states
     const [keyword, setKeyword] = useState("");
     const [minPrice, setMinPrice] = useState("");
     const [maxPrice, setMaxPrice] = useState("");
 
-    // Location states
     const [locations, setLocations] = useState<any[]>([]);
     const [cities, setCities] = useState<string[]>([]);
     const [districts, setDistricts] = useState<string[]>([]);
@@ -34,8 +32,9 @@ export default function Hero() {
     const [selectedNeighborhood, setSelectedNeighborhood] = useState("");
 
     useEffect(() => {
-        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/locations`)
-            .then(res => res.json())
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+        fetch(`${apiUrl}/listings/locations`)
+            .then(res => res.ok ? res.json() : [])
             .then(data => {
                 setLocations(data);
                 const uniqueCities = Array.from(new Set(data.map((l: any) => l.city)));
@@ -85,20 +84,16 @@ export default function Hero() {
 
     return (
         <section className="hero">
-            {/* Resim Arkaplan */}
             <Image
                 src="/hero.webp"
-                alt="Yasin Emlak Hero"
+                alt="Emlak Hero"
                 fill
                 priority
                 style={{ objectFit: 'cover', zIndex: 1 }}
             />
-
-            {/* Karartma Katmanı (Video üzerinde metinlerin okunması için) */}
             <div className="hero-overlay"></div>
 
             <div className="container hero-content">
-                {/* Tabs */}
                 <div className="hero-tabs">
                     {tabs.map(tab => (
                         <button
@@ -111,7 +106,6 @@ export default function Hero() {
                     ))}
                 </div>
 
-                {/* Detailed Search Box */}
                 <div className="search-box-detailed">
                     <form onSubmit={handleSearch} className="detailed-search-form">
                         <div className="form-row top-row">

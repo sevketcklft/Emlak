@@ -1,4 +1,4 @@
-/* Modern Design System for Yasin Emlak */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500;700&display=swap');
 
 :root {
@@ -8,7 +8,7 @@
   --primary-dark: #134B61;
   --secondary-color: #D4AF37;
 
-  /*--accent-color: #E67E22;*/
+  
   --accent-color: #00225b;
 
 
@@ -60,7 +60,7 @@ ul {
   list-style: none;
 }
 
-/* Utilities */
+
 .container {
   max-width: 1600px;
   margin: 0 auto;
@@ -98,7 +98,7 @@ ul {
   transform: translateY(-2px);
 }
 
-/* Header Styles */
+
 .main-header {
   background-color: #1b2e4f;
   box-shadow: var(--shadow-sm);
@@ -113,7 +113,7 @@ ul {
   justify-content: space-between;
   align-items: center;
   position: relative;
-  /* Navigasyonu ortalamak için referans */
+  
 }
 
 .header-logo {
@@ -162,11 +162,11 @@ ul {
   color: var(--secondary-color);
 }
 
-/* Hero Section */
+
 .hero {
   position: relative;
   height: 600px;
-  /* Video için alanı biraz genişlettik */
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,12 +174,12 @@ ul {
   color: white;
   padding: 0 20px;
   overflow: hidden;
-  /* Videonun taşmasını engeller */
+  
   background-color: #000;
-  /* Video yüklenene kadar siyah zemin */
+  
 }
 
-/* Arkaplan Videosu */
+
 .hero-video {
   position: absolute;
   top: 50%;
@@ -189,10 +189,10 @@ ul {
   width: auto;
   height: auto;
   z-index: 1;
-  /* En altta */
+  
   transform: translate(-50%, -50%);
   object-fit: cover;
-  /* Boşluk bırakmadan doldurur */
+  
 }
 
 .hero-overlay {
@@ -202,16 +202,16 @@ ul {
   width: 100%;
   height: 100%;
   background: linear-gradient(rgba(26, 95, 122, 0.6),
-      /* Sitenin ana laciverti ile bir ton kattık */
+      
       rgba(44, 62, 80, 0.7));
   z-index: 2;
-  /* Videonun üstünde */
+  
 }
 
 .hero-content {
   position: relative;
   z-index: 3;
-  /* En üstte */
+  
   width: 100%;
   max-width: 900px;
 }
@@ -228,18 +228,18 @@ ul {
   opacity: 0.9;
 }
 
-/* Detailed Search Box Styles */
+
 .hero-content {
   width: 100%;
   max-width: 750px;
-  /* Wider for the new form */
+  
 }
 
 .hero-tabs {
   display: flex;
   gap: 60px;
   margin-bottom: 0px;
-  /* Attached to box slightly */
+  
   padding-left: 10px;
 }
 
@@ -322,7 +322,7 @@ ul {
 
 .btn-red {
   background-color: var(--accent-color);
-  /* Deep Red */
+  
   color: white;
   width: 100%;
   border: none;
@@ -337,7 +337,7 @@ ul {
   background-color: #00173f;
 }
 
-/* Responsive adjustments for new hero */
+
 @media (max-width: 768px) {
   .hero {
     height: auto;
@@ -346,7 +346,7 @@ ul {
 
   .hero-tabs {
     flex-wrap: wrap;
-    /* allow tabs to wrap on mobile */
+    
     gap: 10px;
     justify-content: center;
     margin-bottom: 10px;
@@ -355,12 +355,12 @@ ul {
   .form-row.top-row,
   .form-row.bottom-row {
     grid-template-columns: 1fr;
-    /* Stack everything on mobile */
+    
     gap: 10px;
   }
 }
 
-/* Listings Section */
+
 .section-title {
   text-align: center;
   margin-bottom: 3rem;
@@ -379,14 +379,14 @@ ul {
   justify-content: flex-start;
 }
 
-/* --- Mobile Grid Adjustments --- */
+
 @media (max-width: 768px) {
   .listings-grid {
     grid-template-columns: minmax(280px, 400px);
     justify-content: center;
   }
 }
-/* ------------------------------- */
+
 
 .listing-card {
   background: white;
@@ -412,7 +412,7 @@ ul {
 
 @media (max-width: 768px) {
   .card-image {
-    height: 200px; /* Adapted for full-width single column */
+    height: 200px; 
   }
 }
 
@@ -425,7 +425,7 @@ ul {
 
 .listing-card:hover .card-image img {
   transform: scale(1.05);
-  /* Zoom effect on hover */
+  
 }
 
 .status-badge {
@@ -445,7 +445,7 @@ ul {
 }
 
 .status-badge.rent {
-  background-color: #d97706; /* Şık kehribar/sarı ton - Kiralık */
+  background-color: #d97706; 
 }
 
 .price-tag {
@@ -471,7 +471,7 @@ ul {
   font-family: 'Roboto', sans-serif;
   font-size: 1.25rem;
   line-height: 1.4;
-  height: 3.5rem; /* Sıkıca 2 satır yüksekliği */
+  height: 3.5rem; 
   margin-bottom: 10px;
   color: var(--text-main);
   
@@ -504,7 +504,7 @@ ul {
   gap: 5px;
 }
 
-/* Adjust styles for 1-column mobile view to keep it clean */
+
 @media (max-width: 768px) {
   .card-content {
     padding: 15px;
@@ -545,7 +545,7 @@ ul {
   color: var(--primary-dark);
 }
 
-/* Footer Styles */
+
 .main-footer {
   background-color: #1b2e4f;
   color: white;
@@ -585,7 +585,7 @@ ul {
 .footer-col ul li a:hover {
   color: var(--secondary-color);
   padding-left: 5px;
-  /* Slide effect */
+  
 }
 
 .social-links {
@@ -617,11 +617,11 @@ ul {
   opacity: 0.6;
 }
 
-/* Responsive fixes */
+
 @media (max-width: 768px) {
   .main-nav {
     display: none;
-    /* Mobile menu to be implemented if requested */
+    
   }
 
   .hero h1 {
@@ -643,7 +643,7 @@ ul {
   }
 }
 
-/* Listings Page Layout */
+
 .listings-layout {
   display: flex;
   gap: 30px;
@@ -673,7 +673,7 @@ ul {
   }
 }
 
-/* Listings Slider Responsive */
+
 @media (max-width: 1200px) {
   .slider-item {
     flex: 0 0 33.333% !important;
@@ -701,17 +701,17 @@ ul {
 }
 
 
-/* Category Section - Bağımsız Bölüm Stilleri */
+
 .category-section {
   padding: 60px 0;
   background-color: var(--bg-light);
-  /* Arka plan hafif gri */
+  
 }
 
 .category-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  /* 6 kart yan yana */
+  
   gap: 20px;
 }
 
@@ -719,9 +719,9 @@ ul {
   background: var(--bg-white);
   padding: 35px 20px;
   border-radius: var(--radius-md);
-  /* 8px radius */
+  
   border: 1px solid #e2e8f0;
-  /* Soft gri kenarlık */
+  
   text-align: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -730,7 +730,7 @@ ul {
   align-items: center;
 }
 
-/* Hover Efekti: Kurumsal ve Akıcı */
+
 .category-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-lg);
@@ -739,14 +739,14 @@ ul {
 
 .category-icon-wrapper {
   color: var(--accent-color);
-  /* Görseldeki bordo/koyu kırmızı ikon rengi */
+  
   margin-bottom: 20px;
   transition: color 0.3s ease;
 }
 
 .category-card:hover .category-icon-wrapper {
   color: var(--primary-color);
-  /* Hover'da laciverte döner */
+  
 }
 
 .category-card h3 {
@@ -763,7 +763,7 @@ ul {
   font-weight: 400;
 }
 
-/* --- Responsive Ayarlar --- */
+
 @media (max-width: 1200px) {
   .category-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -781,7 +781,7 @@ ul {
   }
 }
 
-/* Splash Screen Styles */
+
 .splash-container {
   position: fixed;
   top: 0;
@@ -792,7 +792,7 @@ ul {
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  /* Tıklamayı ve seçmeyi tamamen kapatır */
+  
   pointer-events: none;
   user-select: none;
   overflow: hidden;
@@ -805,20 +805,19 @@ ul {
   width: 100%;
   height: 100%;
   z-index: -1;
-  /* Logonun arkasında kalmasını sağlar */
+  
   background: linear-gradient(135deg, #1A5F7A 0%, #1e4566 50%, #1b2e4f 100%);
 }
 
 .logo-wrapper {
   position: relative;
   z-index: 10;
-  /* Kapsayıcı pointer-events: none olduğu için zaten tıklanamaz, 
-     ama garantiye almak için buraya da ekleyebilirsin */
+  
 }
 
 .pulse-logo {
   animation: pulse 1.5s infinite ease-in-out;
-  /* Logonun sağ tıkla kaydedilmesini veya sürüklenmesini engellemek için (opsiyonel) */
+  
   -webkit-user-drag: none;
 }
 
@@ -839,17 +838,17 @@ ul {
   }
 }
 
-/* Sayfadan kaybolurken yumuşak geçiş */
+
 .splash-container.fade-out {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Splash Screen Çıkış Animasyonu */
+
 .splash-container.exit-animation {
   opacity: 0;
   transform: scale(1.1);
-  /* Hafifçe büyüyerek uzaklaşma efekti */
+  
   transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
@@ -861,7 +860,7 @@ ul {
   transition: all 0.5s ease-in-out;
 }
 
-/* Sayfa İçeriği Giriş Animasyonu (Home.jsx içindeki main'e eklediğimiz sınıf) */
+
 .fade-in-content {
   animation: smoothReveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
@@ -870,9 +869,9 @@ ul {
   0% {
     opacity: 0;
     transform: translateY(30px);
-    /* Aşağıdan yukarı süzülme */
+    
     filter: blur(10px);
-    /* Hafif bulanıklıktan netliğe */
+    
   }
 
   100% {
@@ -882,7 +881,7 @@ ul {
   }
 }
 
-/* --- Mobile Menu Styles --- */
+
 .mobile-menu-btn {
   display: none;
   background: none;
@@ -947,7 +946,7 @@ ul {
   }
 }
 
-/* Center Desktop Nav */
+
 @media (min-width: 769px) {
   .desktop-nav {
     position: absolute;
@@ -964,7 +963,7 @@ ul {
   transform: translateY(-100%);
 }
 
-/* --- Mobile Sidebar Toggle Logic --- */
+
 .mobile-filter-toggle {
   display: none;
 }

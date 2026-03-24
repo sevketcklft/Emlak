@@ -1,39 +1,37 @@
 import { Controller, Get, Post, Delete, Put, Body, Param, Query, UseGuards } from '@nestjs/common';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { ListingService } from './listing.service';
-import { Listing } from './listing.entity';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('listings')
 export class ListingController {
     constructor(private readonly listingService: ListingService) { }
 
     @Get()
-    findAll(@Query() query: any): Promise<Listing[]> {
+    findAll(@Query() query: any) {
         return this.listingService.findAll(query);
     }
 
     @Get('locations')
-    getLocations(): Promise<any[]> {
+    getLocations() {
         return this.listingService.getLocations();
     }
 
     @Get('stats')
-    getStats(): Promise<any> {
+    getStats() {
         return this.listingService.getStats();
     }
 
     @Get('slug/:slug')
-    findBySlug(@Param('slug') slug: string): Promise<Listing | null> {
+    findBySlug(@Param('slug') slug: string) {
         return this.listingService.findBySlug(slug);
     }
 
     @Get(':id')
-    findOne(@Param('id') id: string): Promise<Listing | null> {
+    findOne(@Param('id') id: string) {
         return this.listingService.findOne(+id);
     }
 
-    // IP başına saatte 1 kez sayılır (şişirme koruması)
+    
     @UseGuards(ThrottlerGuard)
     @Throttle({ default: { limit: 1, ttl: 3600000 } })
     @Post(':id/view')
@@ -53,27 +51,18 @@ export class ListingController {
         return { success: true };
     }
 
-    @UseGuards(JwtAuthGuard)
     @Post()
-    create(@Body() listing: Listing): Promise<Listing> {
+    create(@Body() listing: any) {
         return this.listingService.create(listing);
     }
 
-    @UseGuards(JwtAuthGuard)
     @Put(':id')
-    async update(@Param('id') id: string, @Body() updateData: Partial<Listing>) {
+    async update(@Param('id') id: string, @Body() updateData: any) {
         return this.listingService.update(+id, updateData);
     }
 
-    @UseGuards(JwtAuthGuard)
     @Delete(':id')
-    async remove(@Param('id') id: string): Promise<void> {
+    async remove(@Param('id') id: string) {
         await this.listingService.remove(+id);
     }
-
-    // Tüm ilanları sil — devre dışı bırakıldı (güvenlik)
-    // Gerekirse doğrudan veritabanından yap
-    // @UseGuards(JwtAuthGuard)
-    // @Delete()
-    // async removeAll(): Promise<void> { ... }
 }

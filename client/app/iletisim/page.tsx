@@ -3,11 +3,11 @@ import ContactForm from './ContactForm';
 import Chatbot from '../../components/Chatbot';
 
 export const metadata: Metadata = {
-    title: 'İletişim - Yasin Emlak',
-    description: 'Yasin Emlak ile iletişime geçin. Adresimiz: Bağlık Mahallesi, Kayalık Sokağı No:25/20, Ereğli Zonguldak. Satılık ve kiralık emlak soru ve talepleriniz için bizimle irtibata geçin.',
+    title: 'İletişim - Emlak',
+    description: 'Emlak ile iletişime geçin. İstanbul merkezli ofisimizle satılık ve kiralık emlak soru ve talepleriniz için bizimle irtibata geçin.',
     openGraph: {
-        title: 'İletişim | Yasin Emlak',
-        description: 'Yasin Emlak ile iletişime geçin. Konut, işyeri ve arsa sorularınız için yanınızdayız.',
+        title: 'İletişim | Emlak',
+        description: 'Emlak ile iletişime geçin. Konut, işyeri ve arsa sorularınız için yanınızdayız.',
     },
 };
 
@@ -32,7 +32,6 @@ export default function ContactPage() {
                     gap: '50px',
                     marginBottom: '60px'
                 }}>
-                    {/* İletişim Bilgileri */}
                     <div className="contact-info-container" style={{
                         backgroundColor: 'white',
                         padding: '30px',
@@ -60,8 +59,8 @@ export default function ContactPage() {
                             <div>
                                 <h4 style={{ marginBottom: '5px' }}>Adres</h4>
                                 <p style={{ color: '#666', lineHeight: '1.5' }}>
-                                    Bağlık Mahallesi Kayalık sokağı,<br />
-                                    NO: 25/20, Ereğli Zonguldak
+                                    Merkez Mahallesi, Atatürk Caddesi,<br />
+                                    No: 100, Şişli / İstanbul
                                 </p>
                             </div>
                         </div>
@@ -80,7 +79,7 @@ export default function ContactPage() {
                             <div>
                                 <h4 style={{ marginBottom: '5px' }}>Telefon</h4>
                                 <p style={{ color: '#666' }}>
-                                    <a href="tel:+905010566767" style={{ color: 'inherit' }}>+90 501 056 6767</a>
+                                    <a href="tel:+902120000000" style={{ color: 'inherit' }}>+90 212 000 00 00</a>
                                 </p>
                             </div>
                         </div>
@@ -99,27 +98,15 @@ export default function ContactPage() {
                             <div>
                                 <h4 style={{ marginBottom: '5px' }}>E-posta</h4>
                                 <p style={{ color: '#666' }}>
-                                    <a href="mailto:yasinbozlar0@gmail.com" style={{ color: 'inherit' }}>yasinbozlar0@gmail.com</a>
+                                    <a href="mailto:info@emlak-demo.com" style={{ color: 'inherit' }}>info@emlak-demo.com</a>
                                 </p>
-                            </div>
-                        </div>
-
-                        <div className="social-connect" style={{ marginTop: '40px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                            <h4 style={{ marginBottom: '15px' }}>Bizi Takip Edin</h4>
-                            <div style={{ display: 'flex', gap: '15px' }}>
-                                {/* Sosyal medya ikonları (örnek) */}
-                                <a href="https://www.facebook.com/yasin.bozlar.3/" style={{ width: '40px', height: '40px', backgroundColor: '#3b5998', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-facebook-f"></i></a>
-                                <a href="https://www.instagram.com/yasin_bozlar?igsh=MXB5a21tbHdyZHA4" style={{ width: '40px', height: '40px', backgroundColor: '#E1306C', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-instagram"></i></a>
-                                <a href="https://www.linkedin.com/in/yasin-bozlar-235121170/" style={{ width: '40px', height: '40px', backgroundColor: '#0077b5', color: 'white', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><i className="fa-brands fa-linkedin-in"></i></a>
                             </div>
                         </div>
                     </div>
 
-                    {/* İletişim Formu */}
                     <ContactForm />
                 </div>
 
-                {/* Harita */}
                 <div className="map-section" style={{
                     width: '100%',
                     height: '450px',
@@ -129,7 +116,7 @@ export default function ContactPage() {
                     boxShadow: 'var(--shadow-md)'
                 }}>
                     <iframe
-                        src="https://maps.google.com/maps?q=Ba%C4%9Fl%C4%B1k+Mahallesi+Kayal%C4%B1k+soka%C4%9F%C4%B1%2C+NO%3A+25%2F20%2C+Ere%C4%9Fli+Zonguldak&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        src="https://maps.google.com/maps?q=Istanbul&t=&z=12&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}

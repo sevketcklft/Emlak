@@ -17,23 +17,23 @@ export class GlobalExceptionFilter implements ExceptionFilter {
         const response = ctx.getResponse<Response>();
         const request = ctx.getRequest<Request>();
 
-        // Determine the status code
+        
         const status =
             exception instanceof HttpException
                 ? exception.getStatus()
                 : HttpStatus.INTERNAL_SERVER_ERROR;
 
-        // Determine the error message
-        // In production, mask 500 errors to prevent leaking stack traces and server internals
+        
+        
         let message: any =
             exception instanceof HttpException ? exception.getResponse() : 'Sunucu Hatası (Internal Server Error)';
 
         if (process.env.NODE_ENV === 'production' && status === HttpStatus.INTERNAL_SERVER_ERROR) {
             message = 'Sunucu Hatası (Internal Server Error)';
-            // Sadece geliştirici veya loglarda görmek için hata detayını logla
+            
             this.logger.error(`[${request.method}] ${request.url}`, exception instanceof Error ? exception.stack : JSON.stringify(exception));
         } else if (status === HttpStatus.INTERNAL_SERVER_ERROR) {
-            // Geliştirme ortamında stack trace'i logla
+            
             this.logger.error(`[${request.method}] ${request.url}`, exception instanceof Error ? exception.stack : JSON.stringify(exception));
         }
 

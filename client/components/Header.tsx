@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Home } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 export default function Header() {
@@ -11,16 +11,13 @@ export default function Header() {
     const lastScrollY = useRef(0);
     const pathname = usePathname();
 
-    // Scroll Logic
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
 
-            // Hero alanındaysak (örneğin < 600px) header her zaman görünür
             if (currentScrollY < 600) {
                 setIsHidden(false);
             } else {
-                // Hero'yu geçtikten sonra: Aşağı iniyorsa gizle, yukarı çıkıyorsa göster
                 if (currentScrollY > lastScrollY.current) {
                     setIsHidden(true);
                 } else {
@@ -34,7 +31,6 @@ export default function Header() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Close menu when route changes or resizing to desktop
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth > 768) {
@@ -51,12 +47,12 @@ export default function Header() {
         <header className={`main-header ${isHidden ? 'header-hidden' : ''}`}>
             <div className="container header-container">
                 <div className="logo">
-                    <Link href="/">
-                        <img className='header-logo' src="/splash_logo.webp" alt="Yasin Emlak" style={{ cursor: 'pointer' }} />
+                    <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+                        <Home size={32} color="white" strokeWidth={2} />
+                        <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'white', letterSpacing: '1px' }}>EMLAK</span>
                     </Link>
                 </div>
 
-                {/* Desktop Navigation */}
                 <nav className="main-nav desktop-nav">
                     <ul>
                         <li><Link href="/" className={pathname === '/' ? 'active' : ''}>Anasayfa</Link></li>
@@ -67,7 +63,6 @@ export default function Header() {
                     </ul>
                 </nav>
 
-                {/* Mobile Menu Button */}
                 <button
                     className="mobile-menu-btn"
                     onClick={toggleMenu}
@@ -76,7 +71,6 @@ export default function Header() {
                     {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
                 </button>
 
-                {/* Mobile Navigation Overlay */}
                 <div className={`mobile-nav-overlay ${isMenuOpen ? 'active' : ''}`}>
                     <nav className="mobile-nav">
                         <ul>

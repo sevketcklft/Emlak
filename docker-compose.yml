@@ -3,12 +3,12 @@ version: '3.8'
 services:
   db:
     image: postgres:15-alpine
-    container_name: yasin_emlak_db
+    container_name: emlak_db
     restart: always
     environment:
-      POSTGRES_USER: yasin_user
+      POSTGRES_USER: emlak_user
       POSTGRES_PASSWORD: securepassword123
-      POSTGRES_DB: yasin_emlak
+      POSTGRES_DB: emlak_db
     ports:
       - "5432:5432"
     volumes:

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 
 export default function CurrencyConverter() {
     const [amount, setAmount] = useState<number>(1);
@@ -11,7 +10,6 @@ export default function CurrencyConverter() {
     const [loading, setLoading] = useState(false);
     const [convertedAmount, setConvertedAmount] = useState<number | null>(null);
 
-    // Kurları çek
     useEffect(() => {
         const fetchRates = async () => {
             if (fromCurrency === toCurrency) {
@@ -21,14 +19,20 @@ export default function CurrencyConverter() {
 
             setLoading(true);
             try {
-                // Frankfurter API: base currency ile diğer kurları getirir
-                const response = await axios.get(`https://api.frankfurter.dev/v1/latest?base=${fromCurrency}&symbols=${toCurrency}`);
-                const fetchedRate = response.data.rates[toCurrency];
-                setRate(fetchedRate);
+                const mockRates: Record<string, Record<string, number>> = {
+                    'USD': { 'TRY': 33.50, 'EUR': 0.92 },
+                    'EUR': { 'TRY': 36.40, 'USD': 1.08 },
+                    'TRY': { 'USD': 0.030, 'EUR': 0.027 }
+                };
+                
+                setTimeout(() => {
+                    const fetchedRate = mockRates[fromCurrency]?.[toCurrency] || 1;
+                    setRate(fetchedRate);
+                    setLoading(false);
+                }, 500);
             } catch (error) {
                 console.error("Döviz kuru çekilemedi:", error);
                 setRate(null);
-            } finally {
                 setLoading(false);
             }
         };
@@ -36,7 +40,6 @@ export default function CurrencyConverter() {
         fetchRates();
     }, [fromCurrency, toCurrency]);
 
-    // Hesaplama
     useEffect(() => {
         if (rate !== null) {
             setConvertedAmount(amount * rate);
@@ -53,12 +56,10 @@ export default function CurrencyConverter() {
             marginTop: '30px'
         }}>
             <h3 style={{ marginBottom: '15px', fontSize: '1.2rem', color: 'var(--primary-color)', borderBottom: '1px solid #eee', paddingBottom: '10px' }}>
-                <i className="fa-solid fa-calculator" style={{ marginRight: '8px' }}></i> Döviz Çevirici
+                <i className="fa-solid fa-calculator" style={{ marginRight: '8px' }}></i> Döviz Çevirici (Demo)
             </h3>
 
             <div className="converter-form" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-
-                {/* Miktar */}
                 <div>
                     <label style={{ fontSize: '0.85rem', color: '#666', marginBottom: '5px', display: 'block' }}>Miktar</label>
                     <input
@@ -71,7 +72,6 @@ export default function CurrencyConverter() {
                     />
                 </div>
 
-                {/* Para Birimleri Seçimi */}
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                     <div style={{ flex: 1 }}>
                         <select
@@ -102,7 +102,6 @@ export default function CurrencyConverter() {
                     </div>
                 </div>
 
-                {/* Sonuç Ekranı */}
                 <div className="result-display" style={{
                     backgroundColor: 'var(--bg-light)',
                     padding: '15px',
@@ -126,7 +125,6 @@ export default function CurrencyConverter() {
                         </div>
                     )}
                 </div>
-
             </div>
         </div>
     );

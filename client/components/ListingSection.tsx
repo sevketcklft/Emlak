@@ -34,7 +34,7 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
     const trackRef = useRef<HTMLDivElement>(null);
     const isDraggedRef = useRef(false);
 
-    // Responsive ayarları
+    
     useEffect(() => {
         const handleResize = () => {
             const width = window.innerWidth;
@@ -49,7 +49,7 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // item sayısı değişince indexi sınırla
+    
     useEffect(() => {
         const maxIndex = Math.max(0, listings.length - itemsPerPage);
         if (startIndex > maxIndex) {
@@ -69,13 +69,13 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
         }
     };
 
-    // --- Drag / Touch Logic ---
+    
     const handleDragStart = (e: React.MouseEvent | React.TouchEvent) => {
         setIsDragging(true);
         isDraggedRef.current = false;
         const positionX = 'touches' in e ? e.touches[0].clientX : e.clientX;
         setStartPos(positionX);
-        // Animasyon css'ini kaldır ki anlık tepki versin
+        
         if (trackRef.current) {
             trackRef.current.style.transition = 'none';
         }
@@ -96,22 +96,22 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
 
     const handleDragEnd = () => {
         setIsDragging(false);
-        const threshold = 50; // Minimum kaydırma mesafesi
+        const threshold = 50; 
 
         if (currentTranslate < -threshold) {
-            // Sola kaydırıldı -> İleri git
+            
             if (startIndex + itemsPerPage < listings.length) {
                 setStartIndex(prev => prev + 1);
             }
         } else if (currentTranslate > threshold) {
-            // Sağa kaydırıldı -> Geri git
+            
             if (startIndex > 0) {
                 setStartIndex(prev => prev - 1);
             }
         }
 
         setCurrentTranslate(0);
-        // Animasyonu geri yükle
+        
         if (trackRef.current) {
             trackRef.current.style.transition = 'transform 0.5s ease';
         }
@@ -124,7 +124,7 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
     };
 
     const handleCardClick = (e: React.MouseEvent) => {
-        // Eğer kullanıcı tıkladığı yerde durmamış ve sağa/sola sürüklemişse tıklamayı iptal et
+        
         if (isDraggedRef.current) {
             e.preventDefault();
             e.stopPropagation();
@@ -137,7 +137,7 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
             backgroundColor: variant === 'light' ? 'var(--bg-light)' : 'white',
             borderTop: '1px solid #eee',
             borderBottom: '1px solid #eee',
-            userSelect: 'none' // Sürüklerken seçimi engelle
+            userSelect: 'none' 
         }}>
             <div className="container">
                 <div className="section-header" style={{
@@ -183,14 +183,14 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
                             width: '100%',
                             transition: isDragging ? 'none' : 'transform 0.5s ease',
                             flexWrap: 'nowrap',
-                            // Calculate transform: - (index * percent) + currentDragPixelOffset (converted to roughly percent or just use px calc)
-                            // Easier: Use calc() with percentage and pixel
+                            
+                            
                             transform: `translateX(calc(-${startIndex * (100 / itemsPerPage)}% + ${currentTranslate}px))`
                         }}
                     >
                         {listings.map((listing, index) => (
                             <div key={`${listing.id}-${index}`} className="slider-item" style={{
-                                flex: `0 0 ${100 / itemsPerPage}%`, // Dinamik genişlik
+                                flex: `0 0 ${100 / itemsPerPage}%`, 
                                 padding: '0 15px',
                                 boxSizing: 'border-box'
                             }}>
@@ -201,7 +201,7 @@ export default function ListingSection({ title, listings, linkTo, variant = 'whi
                         ))}
                     </div>
 
-                    {/* Navigation Buttons Below */}
+                    {}
                     {listings.length > itemsPerPage && (
                         <div className="slider-controls" style={{
                             display: 'flex',

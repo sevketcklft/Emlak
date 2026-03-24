@@ -3,7 +3,7 @@ import CategorySection from '@/components/CategorySection';
 import ListingSection from '@/components/ListingSection';
 import SplashScreenWrapper from '@/components/SplashScreenWrapper';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
 async function getListings() {
   try {
@@ -26,7 +26,6 @@ export default async function Home() {
 
   return (
     <>
-      {/* SplashScreen: position:fixed overlay — içerik HTML'de her zaman mevcut, Googlebot görebiliyor */}
       <SplashScreenWrapper />
       <main>
         <Hero />

@@ -8,7 +8,7 @@ export default function FilterSidebar() {
     const router = useRouter();
     const searchParams = useSearchParams();
 
-    // Form states
+    
     const [keyword, setKeyword] = useState(searchParams?.get("q") || "");
     const [category, setCategory] = useState(searchParams?.get("cat") || "");
     const [status, setStatus] = useState<string[]>(searchParams?.get("type") ? searchParams.get("type")!.split(',') : []);
@@ -16,7 +16,7 @@ export default function FilterSidebar() {
     const [maxPrice, setMaxPrice] = useState(searchParams?.get("max") || "");
     const [selectedRooms, setSelectedRooms] = useState<string[]>(searchParams?.get("rooms") ? searchParams.get("rooms")!.split(',') : []);
 
-    // Location states
+    
     const [locations, setLocations] = useState<any[]>([]);
     const [cities, setCities] = useState<string[]>([]);
     const [districts, setDistricts] = useState<string[]>([]);
@@ -95,7 +95,7 @@ export default function FilterSidebar() {
             <h3 style={{ marginBottom: '20px', fontSize: '1.2rem', color: 'var(--primary-color)' }}>Detaylı Filtrele</h3>
 
             <form onSubmit={(e) => { e.preventDefault(); handleFilter(); }}>
-                {/* Kelime ile Ara */}
+                {}
                 <div className="filter-group" style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Kelime Ara</label>
                     <input
@@ -108,7 +108,7 @@ export default function FilterSidebar() {
                     />
                 </div>
 
-                {/* Kategori */}
+                {}
                 <div className="filter-group" style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Kategori</label>
                     <select
@@ -127,7 +127,7 @@ export default function FilterSidebar() {
                     </select>
                 </div>
 
-                {/* İl - İlçe - Mahalle */}
+                {}
                 <div className="filter-group" style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Konum</label>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -163,7 +163,7 @@ export default function FilterSidebar() {
                     </div>
                 </div>
 
-                {/* Durum */}
+                {}
                 {category !== 'devremulk' && (
                     <div className="filter-group" style={{ marginBottom: '20px' }}>
                         <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Durum</label>
@@ -178,7 +178,7 @@ export default function FilterSidebar() {
                     </div>
                 )}
 
-                {/* Fiyat Aralığı */}
+                {}
                 <div className="filter-group" style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Fiyat Aralığı (TL)</label>
                     <div style={{ display: 'flex', gap: '10px' }}>
@@ -187,7 +187,7 @@ export default function FilterSidebar() {
                     </div>
                 </div>
 
-                {/* Oda Sayısı */}
+                {}
                 <div className="filter-group" style={{ marginBottom: '20px' }}>
                     <label style={{ display: 'block', marginBottom: '8px', fontWeight: 600, fontSize: '0.9rem' }}>Oda Sayısı</label>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>

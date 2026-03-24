@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ListingCard from '@/components/ListingCard';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.emlak-demo.vercel.app';
 
 async function getRelatedListings(district: string, currentSlug: string) {
     try {

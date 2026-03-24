@@ -1,12 +1,12 @@
 import { MetadataRoute } from 'next';
 
-// Next.js'e bu sayfanın statik oluşturulamayacağını, her istekte veritabanından güncel ilanları çekeceğini belirtiyoruz.
+
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.emlak-demo.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    // Static pages
+    
     const staticPages: MetadataRoute.Sitemap = [
         {
             url: BASE_URL,
@@ -40,10 +40,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
     ];
 
-    // Dynamic listing pages — fetch all listings from backend
+    
     let listingPages: MetadataRoute.Sitemap = [];
     try {
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.emlak-demo.vercel.app';
         const res = await fetch(`${apiUrl}/listings`, { cache: 'no-store' });
         if (res.ok) {
             const listings = await res.json();

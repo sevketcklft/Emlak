@@ -35,9 +35,9 @@ export async function generateMetadata(
         ? `"${q}" Araması - Emlak İlanları`
         : `${locationStr}${typeStr}${catStr} İlanları`;
 
-    const description = `${title} - ${locationStr ? locationStr + 'bölgesindeki ' : ''}en güncel emlak ilanları. Yasin Emlak ile hayalinizdeki mülkü bulun.`;
+    const description = `${title} - ${locationStr ? locationStr + 'bölgesindeki ' : ''}en güncel emlak ilanları. Emlak ile hayalinizdeki mülkü bulun.`;
 
-    const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
+    const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.emlak-demo.com';
 
     return {
         title,
@@ -68,7 +68,8 @@ export default async function ListingsPage(props: { searchParams: Promise<{ [key
 
     let filteredListings = [];
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings?${queryParams.toString()}`, { next: { revalidate: 60 } });
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+        const res = await fetch(`${apiUrl}/listings?${queryParams.toString()}`, { next: { revalidate: 60 } });
         if (res.ok) {
             filteredListings = await res.json();
         }

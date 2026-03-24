@@ -1,12 +1,11 @@
 export default function TeamPage() {
-    // Danışman Bilgileri
     const agent = {
-        name: "Yasin Bozlar",
-        title: "Kurucu & Yönetici",
-        image: "/crew.jpeg",
-        phone: "+90 501 056 6767",
-        email: "yasinbozlar0@gmail.com",
-        bio: "Gayrimenkul sektöründe 15 yılı aşkın deneyimimle, müşterilerime en doğru yatırımı yapmaları konusunda rehberlik ediyorum. Ereğli ve çevresindeki lüks konut piyasasında uzmanlaşmış bulunmaktayım. Amacım, her müşterimin ihtiyaçlarını tam olarak anlayıp, onlara özel ve kazançlı çözümler sunmaktır."
+        name: "John Doe",
+        title: "Gayrimenkul Uzmanı",
+        image: "https://via.placeholder.com/600x800?text=John+Doe",
+        phone: "+90 212 000 00 00",
+        email: "john@emlak-demo.com",
+        bio: "Gayrimenkul sektöründe uzun yıllara dayanan deneyimimizle, müşterilerimize en doğru yatırımı yapmaları konusunda rehberlik ediyoruz. İstanbul genelindeki konut piyasasında uzmanlaşmış kadromuzla, her ihtiyaca özel ve kazançlı çözümler sunuyoruz."
     };
 
     return (
@@ -20,19 +19,17 @@ export default function TeamPage() {
                     .page-header h1 { font-size: 1.8rem !important; }
                 }
             `}</style>
-            {/* Header Section */}
             <div className="page-header" style={{ textAlign: 'center', marginBottom: '50px' }}>
                 <h1 className="section-title" style={{
                     fontSize: '2.5rem',
                     color: 'var(--primary-color)',
                     marginBottom: '15px'
-                }}>Profesyonel Ekibimiz</h1>
+                }}>Eklibimiz</h1>
                 <p style={{ color: '#666', fontSize: '1.1rem' }}>
                     Size en iyi hizmeti sunmak için buradayız.
                 </p>
             </div>
 
-            {/* Agent Profile Card */}
             <div className="agent-profile" style={{
                 display: 'flex',
                 flexDirection: 'column',
@@ -45,7 +42,6 @@ export default function TeamPage() {
                 boxShadow: 'var(--shadow-lg)',
                 border: '1px solid #eee'
             }}>
-                {/* Büyük Görsel Alanı */}
                 <div className="agent-image-container" style={{
                     width: '100%',
                     position: 'relative',
@@ -64,7 +60,6 @@ export default function TeamPage() {
                     />
                 </div>
 
-                {/* Bilgi Alanı */}
                 <div className="agent-details" style={{ padding: '40px', textAlign: 'center', width: '100%' }}>
                     <h2 style={{
                         fontSize: '2rem',
@@ -92,7 +87,6 @@ export default function TeamPage() {
                         {agent.bio}
                     </p>
 
-                    {/* İletişim Butonları / Bilgileri */}
                     <div className="agent-contact" style={{
                         display: 'flex',
                         justifyContent: 'center',
@@ -102,16 +96,6 @@ export default function TeamPage() {
                         <a href={`tel:${agent.phone.replace(/\s/g, '')}`} className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <i className="fa-solid fa-phone"></i>
                             {agent.phone}
-                        </a>
-                        <a href="https://wa.me/905010566767" className="btn" style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                            backgroundColor: '#25D366',
-                            color: 'white'
-                        }}>
-                            <i className="fa-brands fa-whatsapp" style={{ fontSize: '1.2rem' }}></i>
-                            WhatsApp
                         </a>
                     </div>
                 </div>

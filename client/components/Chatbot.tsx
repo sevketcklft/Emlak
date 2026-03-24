@@ -11,13 +11,13 @@ type Message = {
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
-        { role: 'assistant', content: 'Merhaba! Ben Yasin Emlak yapay zeka asistanıyım. Güncel satılık ve kiralık ilanlarımız hakkında size nasıl yardımcı olabilirim?' }
+        { role: 'assistant', content: 'Merhaba! Ben Emlak yapay zeka asistanıyım. Güncel satılık ve kiralık ilanlarımız hakkında size nasıl yardımcı olabilirim?' }
     ]);
     const [inputText, setInputText] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
-    // Otomatik aşağı kaydırma
+    
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
@@ -32,7 +32,7 @@ export default function Chatbot() {
         const trimmedText = inputText.trim();
         if (!trimmedText) return;
 
-        // Kullanıcı mesajını ekle
+        
         const newMessages: Message[] = [...messages, { role: 'user', content: trimmedText }];
         setMessages(newMessages);
         setInputText('');
@@ -50,10 +50,10 @@ export default function Chatbot() {
             const data = await response.json();
 
             if (response.ok) {
-                // Asistan mesajını ekle
+                
                 setMessages((prev) => [...prev, { role: 'assistant', content: data.message }]);
             } else {
-                // Hata mesajı (Örn: Kota aşımı veya API Key eksik)
+                
                 setMessages((prev) => [...prev, { role: 'assistant', content: data.error || 'Size şu an cevap veremiyorum.' }]);
             }
         } catch (error) {
@@ -66,7 +66,7 @@ export default function Chatbot() {
 
     return (
         <>
-            {/* Sohbet Penceresi */}
+            {}
             {isOpen && (
                 <div style={{
                     position: 'fixed',
@@ -85,7 +85,7 @@ export default function Chatbot() {
                     zIndex: 9999,
                     animation: 'fadeInUp 0.3s ease-out'
                 }}>
-                    {/* Header */}
+                    {}
                     <div style={{
                         backgroundColor: '#1b2e4f',
                         color: 'white',
@@ -100,14 +100,16 @@ export default function Chatbot() {
                                 width: '36px',
                                 height: '36px',
                                 borderRadius: '50%',
-                                overflow: 'hidden',
                                 flexShrink: 0,
-                                backgroundColor: 'transparent'
+                                backgroundColor: 'rgba(255,255,255,0.1)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
                             }}>
-                                <img src="/ai_button.webp" alt="AI" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                                <Bot size={20} color="white" />
                             </div>
                             <div>
-                                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>Yasin Emlak Asistanı</h3>
+                                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 600 }}>Emlak Asistanı</h3>
                             </div>
                         </div>
                         <button
@@ -130,7 +132,7 @@ export default function Chatbot() {
                         </button>
                     </div>
 
-                    {/* Messages Area */}
+                    {}
                     <div style={{
                         flex: 1,
                         padding: '16px',
@@ -157,7 +159,7 @@ export default function Chatbot() {
                                     wordBreak: 'break-word',
                                     whiteSpace: 'pre-wrap'
                                 }}>
-                                    {/* Render text with basic markdown styling for bolding */}
+                                    {}
                                     {msg.content.split('**').map((part, i) =>
                                         i % 2 === 1 ? <strong key={i}>{part}</strong> : part
                                     )}
@@ -183,7 +185,7 @@ export default function Chatbot() {
                         <div ref={messagesEndRef} />
                     </div>
 
-                    {/* Input Area */}
+                    {}
                     <div style={{
                         padding: '16px',
                         backgroundColor: '#ffffff',
@@ -236,13 +238,13 @@ export default function Chatbot() {
                 </div>
             )}
 
-            {/* Float Button */}
+            {}
             {!isOpen && (
                 <button
                     className="chatbot-fab"
                     onClick={() => setIsOpen(true)}
                     style={{
-                        backgroundColor: 'transparent',
+                        backgroundColor: 'var(--primary-color, #1a365d)',
                         padding: 0,
                         border: 'none',
                         borderRadius: '50%',
@@ -252,26 +254,18 @@ export default function Chatbot() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         zIndex: 9998,
-                        transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                        transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        color: 'white'
                     }}
                     onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
                     onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
                     aria-label="Yapay Zeka Asistanını Aç"
                 >
-                    <img
-                        src="/ai_button.webp"
-                        alt="AI Chatbot"
-                        style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            borderRadius: '50%'
-                        }}
-                    />
+                    <Bot size={40} />
                 </button>
             )}
 
-            {/* Global Keyframes for Spin/Fade and FAB Responsive */}
+            {}
             <style dangerouslySetInnerHTML={{
                 __html: `
                 .chatbot-fab {

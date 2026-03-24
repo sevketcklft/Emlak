@@ -38,14 +38,14 @@
 
 .whatsappBtn {
     background: linear-gradient(135deg, #25D366, #128C7E);
-    /* Whatsapp Green */
+    
 }
 
 .icon {
     font-size: 1.8rem;
 }
 
-/* Responsive Styles */
+
 @media (max-width: 768px) {
     .container {
         bottom: 15px;

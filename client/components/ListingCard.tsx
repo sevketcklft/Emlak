@@ -14,7 +14,7 @@ interface ListingCardProps {
 }
 
 export default function ListingCard({ listing }: { listing: ListingCardProps }) {
-    // Fotoğraf eğer Cloudinary'den geliyorsa (ki ağır filigranlı olabilir), bunu vitrin/kart için ufacık bir WebP boyutuna sıkıştır
+    
     const optimizedImage = listing.image && listing.image.includes('res.cloudinary.com') 
         ? listing.image.replace(/(\/v\d+\/)/, '/c_fill,w_600,h_400,q_auto:eco,f_webp$1') 
         : listing.image;

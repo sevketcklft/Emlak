@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-    title: 'Hakkımızda - Yasin Emlak',
-    description: 'Yasin Emlak olarak 20 yılı aşkın süre deneyimle satılık ve kiralık konut, işyeri, arsa ve villa konularında güvenilir hizmet sunuyoruz. Bizi tanıyın.',
+    title: 'Hakkımızda - Emlak',
+    description: 'Emlak olarak uzun yıllara dayanan deneyimle satılık ve kiralık konut, işyeri, arsa ve villa konularında güvenilir hizmet sunuyoruz. Bizi tanıyın.',
     openGraph: {
-        title: 'Hakkımızda | Yasin Emlak',
-        description: '20 yılı aşkın süre deneyimle satılık ve kiralık emlak konularında güvenilir hizmet.',
+        title: 'Hakkımızda | Emlak',
+        description: 'Uzun yıllara dayanan deneyimle satılık ve kiralık emlak konularında güvenilir hizmet.',
     },
 };
 
@@ -19,7 +19,6 @@ export default function KurumsalPage() {
                     .page-header h1 { font-size: 1.8rem !important; }
                 }
             `}</style>
-            {/* Header Section */}
             <div className="page-header" style={{ textAlign: 'center', marginBottom: '60px' }}>
                 <h1 className="section-title" style={{
                     fontSize: '2.5rem',
@@ -33,11 +32,10 @@ export default function KurumsalPage() {
                     color: '#666',
                     lineHeight: '1.8'
                 }}>
-                    Yasin Emlak olarak 20 yılı aşkın süredir güven, tecrübe ve müşteri memnuniyeti odağıyla hayallerinizdeki gayrimenkulü bulmanız için çalışıyoruz.
+                    Emlak olarak uzun yıllardır güven, tecrübe ve müşteri memnuniyeti odağıyla hayallerinizdeki gayrimenkulü bulmanız için çalışıyoruz.
                 </p>
             </div>
 
-            {/* Content Grid */}
             <div className="about-grid" style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
@@ -45,7 +43,6 @@ export default function KurumsalPage() {
                 alignItems: 'center',
                 marginBottom: '80px'
             }}>
-                {/* Image Side */}
                 <div className="about-image" style={{
                     position: 'relative',
                     borderRadius: 'var(--radius-lg)',
@@ -54,13 +51,12 @@ export default function KurumsalPage() {
                     backgroundColor: '#f5f5f5'
                 }}>
                     <img
-                        src="/logo_2.jpeg"
+                        src="https://via.placeholder.com/800x600?text=Ofisimiz"
                         alt="Ofisimiz"
                         style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }}
                     />
                 </div>
 
-                {/* Text Side */}
                 <div className="about-content">
                     <h2 style={{
                         fontSize: '2rem',
@@ -92,7 +88,6 @@ export default function KurumsalPage() {
                 </div>
             </div>
 
-            {/* Stats / Values Section */}
             <div className="stats-section" style={{
                 backgroundColor: 'var(--bg-white)',
                 padding: '60px',
@@ -105,9 +100,9 @@ export default function KurumsalPage() {
                 border: '1px solid #eee'
             }}>
                 {[
-                    { number: '20+', label: 'Yıllık Tecrübe' },
-                    { number: '1500+', label: 'Mutlu Müşteri' },
-                    { number: '500+', label: 'Tamamlanan İşlem' },
+                    { number: '15+', label: 'Yıllık Tecrübe' },
+                    { number: '1000+', label: 'Mutlu Müşteri' },
+                    { number: '400+', label: 'Tamamlanan İşlem' },
                     { number: '7/24', label: 'Destek' }
                 ].map((stat, i) => (
                     <div key={i} className="stat-item">

@@ -8,7 +8,7 @@ export default function ContactForm() {
         email: '',
         phone: '',
         message: '',
-        _gotcha: '' // Honeypot - bot koruması
+        _gotcha: '' 
     });
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
@@ -21,13 +21,13 @@ export default function ContactForm() {
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
 
-        // Basit validasyon
+        
         if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
             alert('Lütfen zorunlu alanları doldurun.');
             return;
         }
 
-        // Email format kontrolü
+        
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(formData.email)) {
             alert('Lütfen geçerli bir e-posta adresi girin.');
@@ -54,7 +54,7 @@ export default function ContactForm() {
                     email: formData.email,
                     phone: formData.phone,
                     message: formData.message,
-                    _gotcha: formData._gotcha // Honeypot alanı
+                    _gotcha: formData._gotcha 
                 })
             });
 
@@ -114,7 +114,7 @@ export default function ContactForm() {
                 onSubmit={handleSubmit}
                 style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}
             >
-                {/* Honeypot - botlara karşı gizli alan */}
+                {}
                 <input
                     type="text"
                     name="_gotcha"
