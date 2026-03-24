@@ -12,22 +12,34 @@ export class ListingService {
         private listingRepository: Repository<Listing>,
     ) { }
 
-    private generateSlug(title: string, details?: any): string {
+    private generateSlug(title: string, details?: any, locationDetails?: any): string {
         const trMap: Record<string, string> = {
             'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u',
             'Ç': 'c', 'Ğ': 'g', 'İ': 'i', 'Ö': 'o', 'Ş': 's', 'Ü': 'u',
         };
-        const slugifiedTitle = title
+        const slugify = (str: string) => str
             .replace(/[çğıöşüÇĞİÖŞÜ]/g, match => trMap[match] || match)
             .toLowerCase()
-            .replace(/[^a-z0-9]+/g, '-') // Noktalama ve boşlukları tireye çevir
-            .replace(/(^-|-$)+/g, ''); // Başta ve sonda kalkan tireleri sil
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)+/g, '');
+
+        const slugifiedTitle = slugify(title);
+
+        // Şehir ve ilçeyi slug'ın önüne ekle (SEO: lokasyon keyword'leri URL'de olsun)
+        const locationPrefix = [
+            locationDetails?.city,
+            locationDetails?.district,
+        ]
+            .filter(Boolean)
+            .map(slugify)
+            .join('-');
 
         const uniqueIdentifier = details && details['İlan No']
             ? details['İlan No'].replace(/[^a-zA-Z0-9]/g, '').toLowerCase()
-            : Date.now().toString(36); // Benzersizlik için ilan no veya timestamp
+            : Date.now().toString(36);
 
-        return `${slugifiedTitle}-${uniqueIdentifier}`;
+        const base = locationPrefix ? `${locationPrefix}-${slugifiedTitle}` : slugifiedTitle;
+        return `${base}-${uniqueIdentifier}`;
     }
 
     async onModuleInit() {
@@ -38,7 +50,7 @@ export class ListingService {
             .getMany();
             
         for (const listing of listingsWithoutSlug) {
-            listing.slug = this.generateSlug(listing.title, listing.details);
+            listing.slug = this.generateSlug(listing.title, listing.details, listing.locationDetails);
             await this.listingRepository.save(listing);
         }
 
@@ -155,7 +167,7 @@ export class ListingService {
 
             for (const item of MOCK_DATA) {
                 const listing = this.listingRepository.create(item);
-                listing.slug = this.generateSlug(listing.title, listing.details);
+                listing.slug = this.generateSlug(listing.title, listing.details, listing.locationDetails);
                 await this.listingRepository.save(listing);
             }
             console.log('Seeding completed.');
@@ -286,7 +298,7 @@ export class ListingService {
     }
 
     create(listing: Listing): Promise<Listing> {
-        listing.slug = this.generateSlug(listing.title, listing.details);
+        listing.slug = this.generateSlug(listing.title, listing.details, listing.locationDetails);
         return this.listingRepository.save(listing);
     }
 

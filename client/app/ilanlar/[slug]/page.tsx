@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { RotateCcw } from 'lucide-react';
 import styles from './Detail.module.css';
 import ImageGallery, { ListingActions } from './ImageGallery';
+import RelatedListings from './RelatedListings';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.yasinemlaak.com';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app';
 
 async function getListing(slug: string) {
     try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/slug/${slug}`, { cache: 'no-store' });
+        const res = await fetch(`${API_URL}/listings/slug/${slug}`, { next: { revalidate: 60 } });
         if (!res.ok) return null;
         return res.json();
     } catch {
@@ -23,24 +25,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const listing = await getListing(slug);
 
     if (!listing) {
-        return { title: 'İlan Bulunamadı | Yasin Emlak' };
+        return { title: 'İlan Bulunamadı' };
     }
 
     const loc = listing.locationDetails || {};
     const locationStr = [loc.neighborhood, loc.district, loc.city].filter(Boolean).join(', ');
-    
+
     const titleUpper = (listing.title || '').toLocaleUpperCase('tr-TR');
     const prefixParts = [];
 
-    // Başlıkta halihazırda il geçmiyorsa ekle
     if (loc.city && !titleUpper.includes(loc.city.toLocaleUpperCase('tr-TR'))) {
         prefixParts.push(loc.city);
     }
-    // Başlıkta halihazırda ilçe geçmiyorsa ekle
     if (loc.district && !titleUpper.includes(loc.district.toLocaleUpperCase('tr-TR'))) {
         prefixParts.push(loc.district);
     }
-    // Başlıkta halihazırda mahalle geçmiyorsa ekle
     if (loc.neighborhood && !titleUpper.includes(loc.neighborhood.toLocaleUpperCase('tr-TR'))) {
         prefixParts.push(loc.neighborhood);
     }
@@ -48,7 +47,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const seoLocationPrefix = prefixParts.filter(Boolean).join(' ');
     const combinedTitle = `${seoLocationPrefix ? seoLocationPrefix + ' ' : ''}${listing.title}`.toLocaleUpperCase('tr-TR').trim();
 
-    const title = `${combinedTitle} | Yasin Emlak`;
+    // Layout'taki template '%s | Yasin Emlak' ekleyeceği için burada sadece başlığı döndürüyoruz
+    const title = combinedTitle;
     const description =
         listing.description
             ? listing.description.slice(0, 155) + (listing.description.length > 155 ? '...' : '')
@@ -56,12 +56,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const canonicalUrl = `${BASE_URL}/ilanlar/${slug}`;
 
-    // Kapak fotoğrafı belirleme (Ana görsel boşsa veya kaldırılmışsa listeden ilk fotoğrafı al)
     const coverUrl = listing.image || (listing.images && listing.images.length > 0 ? listing.images[0] : null);
-    
-    // WhatsApp ve Instagram önizleme Timeout'unu önlemek için görseli anında işlenecek (hızlı) boyuta küçült ve sıkıştır (w_600, q_auto:eco)
-    const secureCoverUrl = coverUrl && coverUrl.includes('cloudinary.com') 
-        ? coverUrl.replace('/upload/', '/upload/c_scale,w_600,q_auto:eco,f_jpg/') 
+
+    const secureCoverUrl = coverUrl && coverUrl.includes('cloudinary.com')
+        ? coverUrl.replace('/upload/', '/upload/c_scale,w_600,q_auto:eco,f_jpg/')
         : coverUrl;
 
     const opengraphImages = secureCoverUrl ? [{ url: secureCoverUrl, width: 600, height: 400, alt: listing.title }] : [];
@@ -107,7 +105,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
     if (!listing) notFound();
 
     // View count artır (fire-and-forget)
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || 'https://yasin-emlak-backend.vercel.app'}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
+    fetch(`${API_URL}/listings/slug/${slug}/view`, { method: 'POST', cache: 'no-store' }).catch(() => { });
 
     const images = listing.images && listing.images.length > 0 ? listing.images : [listing.image];
     const details = listing.details || {};
@@ -210,14 +208,13 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
                             <p>{listing.description}</p>
                         </section>
                     )}
-
-                    <div className={styles.actionLinks}>
-                        <Link href="#" className={styles.linkAction}>Emlak Endeksi</Link>
-                        <span className={styles.separator}>|</span>
-                        <Link href="#" className={styles.linkAction}>Emlak Kiralama Rehberi</Link>
-                    </div>
                 </div>
             </div>
+
+            {/* Bölgedeki Diğer İlanlar */}
+            {loc.district && (
+                <RelatedListings district={loc.district} currentSlug={slug} />
+            )}
         </main>
     );
 }
